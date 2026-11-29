@@ -1,5 +1,7 @@
 # Faz 07 — Gerçekte yapılan kontroller
 
+Güncel Drive kesintisi/kurtarma kontrolleri: [validation_phase07_recovery.md](validation_phase07_recovery.md). Aşağıdaki sonuçlar ilk hazırlık tesliminin tarihsel kaydıdır.
+
 Bu teslim hazırlık/preflight altyapısıdır; gerçek GPU eğitimi yapılmadı. Drive'daki gerçek baseline args/etkin ayar/optimizer/run özeti/veri manifesti ile gerçek Faz 06 raporu ve val manifesti okundu. Belgelenen dosya hash'leri bu indirilen küçük metadata dosyalarından hesaplandı. Kaynak ZIP/model ağırlığı indirilmedi; gerçek CUDA bellek uygunluğu, gecikme veya yeni model performansı ölçülmedi. İlk pretrained ve ZIP hash'leri tarihsel kayıttan okunmuştur; Colab preflight gerçek dosyalar üzerinde yeniden doğrular.
 
 Sentetik fixture'lar gerçek model sonucu değildir. Notebook 07 GPU preflight'ı testte mock edilir. Gelecekteki eğitim yürütücüsünün kesinti/snapshot/yeniden-yönlendirme yolları mock trainer ile sınanır; bu gerçek Ultralytics GPU resume testi değildir. Yeni PyYAML bağımlılığı gerçek `args.yaml` dosyasını `safe_load` ile okumak içindir; Colab'da zaten Ultralytics bağımlılığıdır.

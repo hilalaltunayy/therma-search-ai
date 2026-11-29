@@ -1,5 +1,7 @@
 # Faz 07 — Kontrollü eğitim hazırlığı
 
+> **Güncel kesinti kurtarma akışı:** Notebook 07 artık varsayılan salt okunur denetim açar. Aşağıdaki hazırlık/v1 çalıştırma anlatımı tarihsel uygulamayı belgeler; dolan Drive sonrası eski runner ile devam etmeyin. [Storage v2 kurtarma, hücreler ve bulgular](phase07_checkpoint_recovery.md). C0/A1 yeniden eğitilmez; gerçek eğitim ayrıca açık onay gerektirir. Yeni blok hazırlama fonksiyonları Python modülünde korunur.
+
 Bu teslim gerçek eğitim başlatmaz. [Notebook 07](../notebooks/07_hit_uav_controlled_training.ipynb) varsayılan **Tümünü çalıştır** akışında gerçek baseline kanıtlarını doğrular, özgün train/val kopyasını hazırlar, dört kolu dondurur ve GPU varsa sınırlı bellek preflight yapar. Eğitim kapısı `ENABLE_TRAINING=False` kalır. Kaynak ZIP, önceki model/run/raporlar ve `web/` değiştirilmez; test ve WiSARD görüntü/etiketleri açılmaz.
 
 ## Gerçek kanıt incelemesi
