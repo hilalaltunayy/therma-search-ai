@@ -49,7 +49,7 @@ export function UploadDropzone({ limits, error, onDismissError, onFile }: Props)
           <UploadCloud className="size-7" aria-hidden />
         </div>
         <div>
-          <h3 className="text-xl font-semibold text-ink">Termal görüntü veya video bırakın</h3>
+          <h3 className="text-xl font-semibold text-ink">Termal görüntü{limits.videoMimeTypes.length > 0 ? " veya video" : ""} bırakın</h3>
           <p className="mt-1.5 text-[15px] text-muted">
             ya da{" "}
             <button
@@ -67,7 +67,7 @@ export function UploadDropzone({ limits, error, onDismissError, onFile }: Props)
           type="file"
           accept={accept}
           className="sr-only"
-          aria-label="Görüntü veya video dosyası seç"
+          aria-label={limits.videoMimeTypes.length > 0 ? "Görüntü veya video dosyası seç" : "JPEG veya PNG görüntü seç"}
           tabIndex={-1}
           onChange={(e) => {
             const f = e.target.files?.[0];
@@ -76,13 +76,13 @@ export function UploadDropzone({ limits, error, onDismissError, onFile }: Props)
           }}
         />
         <div className="mt-1 flex flex-wrap justify-center gap-2">
-          <span className="hud-chip h-8 text-[13px]">JPEG · PNG · WebP ≤ {formatBytes(limits.maxImageBytes)}</span>
-          <span className="hud-chip h-8 text-[13px]">
+          <span className="hud-chip h-8 text-[13px]">JPEG · PNG{limits.imageMimeTypes.includes("image/webp") ? " · WebP" : ""} ≤ {formatBytes(limits.maxImageBytes)}</span>
+          {limits.videoMimeTypes.length > 0 && <span className="hud-chip h-8 text-[13px]">
             MP4 · WebM · MOV ≤ {formatBytes(limits.maxVideoBytes)} · {Math.round(limits.maxVideoDurationSeconds / 60)} dk
-          </span>
+          </span>}
         </div>
         <p className="max-w-md text-[13px] text-subtle">
-          Dosya tarayıcıda önizlenir; backend bağlı değilken hiçbir yere gönderilmez. Limitler öneridir (docs/api-contract.md).
+          Dosya tarayıcıda önizlenir. HTTP modunda Analizi Başlat ile yerel API’ye gönderilir; DEMO modunda yüklenmez.
         </p>
       </div>
 

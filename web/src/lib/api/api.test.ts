@@ -3,6 +3,7 @@ import { ApiRequestError } from "./contract";
 import { assertAnalysisResult } from "./guards";
 import { createHttpAnalysisService } from "./http-client";
 import { createMockAnalysisService, generateMockFrames, hashSeed } from "./mock-service";
+import { syntheticInference, syntheticCapabilities } from "./synthetic-fixture";
 import { resolveApiMode } from "./index";
 
 const probe = async (_f: File, kind: "image" | "video") =>
@@ -94,35 +95,67 @@ describe("assertAnalysisResult", () => {
   });
 });
 
-describe("http istemcisi (sahte fetch ile)", () => {
+describe("senkron HTTP istemcisi (sahte fetch; gerçek performans değil)", () => {
   const json = (status: number, body: unknown) => new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json" } });
-
-  it("video dosyasını /analyses/video adresine multipart olarak yollar", async () => {
-    const fetchImpl = vi.fn(async () => json(202, { id: "j1", kind: "video", status: "queued", provenance: "model", progress: { processedFrames: 0, totalFrames: null, ratio: null }, createdAt: "", startedAt: null, finishedAt: null, error: null, resultAvailable: false }));
-    const svc = createHttpAnalysisService({ baseUrl: "http://x/", fetchImpl: fetchImpl as unknown as typeof fetch });
-    const job = await svc.createAnalysis({ file: new File([new Uint8Array(3)], "a.mp4", { type: "video/mp4" }), options: { minConfidence: 0.1 } });
-    expect(job.id).toBe("j1");
+  const file = new File([new Uint8Array(3)], "a.png", { type: "image/png" });
+  it("image/confidence ile detections'a POST; local UI kaydı sunucu job çağrısı yapmaz", async () => {
+    const fetchImpl = vi.fn(async () => json(200, syntheticInference()));
+    const svc = createHttpAnalysisService({ baseUrl: "http://x/", fetchImpl: fetchImpl as typeof fetch });
+    const job = await svc.createAnalysis({ file });
+    expect(job.status).toBe("succeeded");
     const [url, init] = fetchImpl.mock.calls[0] as unknown as [string, RequestInit];
-    expect(url).toBe("http://x/api/v1/analyses/video");
-    expect(init.method).toBe("POST");
-    expect(init.body).toBeInstanceOf(FormData);
+    expect(url).toBe("http://x/api/v1/detections");expect(init.method).toBe("POST");
+    const form = init.body as FormData;expect(form.get("image")).toBeInstanceOf(File);
+    expect(form.get("confidence")).toBe("0.25");expect(form.has("file")).toBe(false);
+    expect((await svc.getResult(job.id)).frames[0]!.detections[0]!.box).toEqual({ x: 10, y: 12, width: 40, height: 36 });
+    expect((await svc.getJob(job.id)).status).toBe("succeeded");expect(fetchImpl).toHaveBeenCalledTimes(1);
+    expect((await svc.getResult(job.id)).model.sha256).toBe("f".repeat(64));
   });
-
-  it("hata zarfını ApiRequestError'a çevirir", async () => {
-    const env = { error: { code: "file_too_large", message: "büyük", retryable: false } };
-    const svc = createHttpAnalysisService({ baseUrl: "http://x", fetchImpl: (async () => json(413, env)) as unknown as typeof fetch });
-    await expect(svc.getJob("j")).rejects.toMatchObject({ status: 413, error: { code: "file_too_large" } });
+  it("video/WebP göndermez, mock'a düşmez", async () => {
+    const fetchImpl = vi.fn();const svc = createHttpAnalysisService({ baseUrl: "http://x", fetchImpl });
+    for (const type of ["video/mp4", "image/webp"]) await expect(svc.createAnalysis({ file: new File([new Uint8Array(1)], "bad", { type }) })).rejects.toMatchObject({ error: { code: "unsupported_media_type" } });
+    expect(fetchImpl).not.toHaveBeenCalled();
   });
-
-  it("ağ hatasını network_error olarak bildirir; sağlık 'unreachable' döner", async () => {
-    const svc = createHttpAnalysisService({ baseUrl: "http://x", fetchImpl: (async () => { throw new TypeError("fail"); }) as unknown as typeof fetch });
-    await expect(svc.getJob("j")).rejects.toMatchObject({ error: { code: "network_error", retryable: true } });
-    expect(await svc.getHealth()).toMatchObject({ status: "unreachable", backendConnected: false });
+  it("hata zarfını korur, model bulunamazsa bağlı fakat degraded", async () => {
+    const env = { error: { code: "model_unavailable", message: "unavailable", retryable: true, details: {} } };
+    const svc = createHttpAnalysisService({ baseUrl: "http://x", fetchImpl: async () => json(503, env) });
+    await expect(svc.createAnalysis({ file })).rejects.toMatchObject({ status: 503, error: { code: "model_unavailable" } });
+    expect(await svc.getHealth()).toMatchObject({ status: "degraded", backendConnected: true, modelLoaded: false });
   });
-
-  it("JSON olmayan 502 yanıtını retryable sunucu hatası yapar", async () => {
-    const svc = createHttpAnalysisService({ baseUrl: "http://x", fetchImpl: (async () => new Response("bad gateway", { status: 502 })) as unknown as typeof fetch });
-    await expect(svc.getJob("j")).rejects.toMatchObject({ error: { retryable: true } });
+  it("network_error, bozuk JSON ve bozuk schema uydurma kutu üretmez", async () => {
+    const svc = createHttpAnalysisService({ baseUrl: "http://x", fetchImpl: async () => { throw new TypeError("fail"); } });
+    await expect(svc.createAnalysis({ file })).rejects.toMatchObject({ error: { code: "network_error" } });
+    expect(await svc.getHealth()).toMatchObject({ status: "unreachable" });
+    const broken = createHttpAnalysisService({ baseUrl: "http://x", fetchImpl: async () => new Response("not json") });
+    await expect(broken.createAnalysis({ file })).rejects.toMatchObject({ error: { code: "invalid_response" } });
+  });
+  it("yetenekleri strict okur; eski taslak yanıtını reddeder", async () => {
+    const svc = createHttpAnalysisService({ baseUrl: "http://x", fetchImpl: async () => json(200, syntheticCapabilities()) });
+    expect((await svc.getCapabilities()).limits.videoMimeTypes).toEqual([]);
+    const bad = createHttpAnalysisService({ baseUrl: "http://x", fetchImpl: async () => json(200, { apiVersion: "v1" }) });
+    await expect(bad.getCapabilities()).rejects.toMatchObject({ error: { code: "invalid_response" } });
+  });
+  it("önceden iptal edilmiş istek gönderilmez", async () => {
+    const fetchImpl = vi.fn();const controller = new AbortController();controller.abort();
+    const svc = createHttpAnalysisService({ baseUrl: "http://x", fetchImpl });
+    await expect(svc.createAnalysis({ file }, { signal: controller.signal })).rejects.toMatchObject({ error: { code: "aborted" } });
+    expect(fetchImpl).not.toHaveBeenCalled();
+  });
+  it("senkron çıkarım zaman aşımı abort edilir", async () => {
+    vi.useFakeTimers();
+    try {
+      const fetchImpl: typeof fetch = async (_url, init) => new Promise((_resolve, reject) => init?.signal?.addEventListener("abort", () => reject(new DOMException("Abort", "AbortError"))));
+      const svc = createHttpAnalysisService({ baseUrl: "http://x", timeoutMs: 50, fetchImpl });
+      const outcome = svc.createAnalysis({ file }).catch(e => e);
+      await vi.advanceTimersByTimeAsync(51);
+      expect(await outcome).toMatchObject({ error: { code: "timeout" } });
+    } finally { vi.useRealTimers(); }
+  });
+  it("boş tespit başarıdır ve confidence tabanı korunur", async () => {
+    const response = syntheticInference();response.detections = [];response.metadata.confidence_threshold = 0.5;
+    const svc = createHttpAnalysisService({ baseUrl: "http://x", fetchImpl: async () => json(200, response) });
+    const job = await svc.createAnalysis({ file, options: { minConfidence: 0.5 } });
+    const result = await svc.getResult(job.id);expect(result.frames[0]!.detections).toEqual([]);expect(result.minConfidenceApplied).toBe(0.5);
   });
 });
 

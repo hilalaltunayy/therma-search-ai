@@ -2,7 +2,7 @@
 
 Termal İHA görüntülerinde derin öğrenmeyle insan tespiti için bilgisayar mühendisliği bitirme projesi. Uzun vadede afet sonrası bölgesel arama-kurtarma önceliklendirmesi, haritalama ve erişilebilir rota önerilerine temel oluşturacaktır.
 
-**Faz 1:** Modüler Python altyapısı ve HIT-UAV keşif araçları. Henüz eğitim, model ağırlığı, model metriği veya gerçek veri seti ölçümü yoktur. YOLO11s ile başlanması, ardından RF-DETR Small karşılaştırılması planlanıyor.
+**Güncel durum:** HIT-UAV/WiSARD keşif altyapısı, gerçek Colab YOLO11s baseline eğitim/değerlendirme çalışmaları ve Faz 06 hata analizi mevcuttur; Faz 07 kontrollü eğitim hazırlığı tamamlanmıştır. Güvenilen yerel checkpoint ile tek görüntü FastAPI inference servisi ve frontend HTTP bağlantısı uygulanmıştır. Ağırlıklar/veri GitHub’da tutulmaz. Bu API teslimindeki doğrulamalar fake modelle yapılmıştır; gerçek checkpoint ile yeni servis sonucu ölçülmemiştir. RF-DETR karşılaştırması sonraki araştırma aşamasıdır.
 
 ## Başlangıç
 
@@ -11,7 +11,7 @@ Python **3.10+** ve CPU yeterlidir. Proje kökünde:
 ```bash
 python -m venv .venv
 source .venv/bin/activate
-python -m pip install -r requirements.txt
+python -m pip install -r requirements-test.txt
 python -m unittest discover -s tests -v
 python tests/validate_notebook.py
 ```
@@ -37,16 +37,30 @@ npm run typecheck
 npm test                         # vitest birim testleri
 ```
 
-**Önemli:** YOLO11s modeli ve FastAPI backend'i henüz bağlı değildir. Varsayılan `mock` modunda tarayıcı içi **DEMO / MOCK DATA** servisi çalışır: yüklediğiniz dosya gerçekten önizlenir/oynatılır, ancak kutular ve skorlar **yapay, tohumlu rastgele** değerlerdir ve görüntü içeriğiyle ilgisi yoktur; süreler simülasyondur. Dosyalar hiçbir yere gönderilmez. Gerçek istemci `NEXT_PUBLIC_THERMA_API_MODE=http` ile açılır (`web/.env.example`), ancak sözleşmeyi uygulayan bir backend olmadığı için gerçek sunucuya karşı denenmemiştir.
+**Mod seçimi:** Varsayılan `mock`, tarayıcı içi **DEMO / MOCK DATA** servisidir; kutular/skorlar yapay, süre simülasyondur ve dosya gönderilmez. `NEXT_PUBLIC_THERMA_API_MODE=http` ile tek JPEG/PNG için gerçek senkron API kullanılır. Önceden mevcut güvenilen YOLO11s Person checkpoint’i gerekir; servis indirme/eğitim başlatmaz ve HTTP hatasında mock'a geçmez. Video/WebP ve job simülasyonu yalnız DEMO modundadır.
 
-| Gerçek (çalışır) | Mock / henüz yok |
-| --- | --- |
-| Dosya seçme/sürükleme, tür-boyut doğrulaması, görüntü/video önizleme ve oynatma | Tespit kutuları ve skorlar (yapay) |
-| Eşik filtresi, kutu/etiket/sınıf anahtarları, orijinal/işlenmiş/bölünmüş görünüm | Model çıkarımı, işlem süresi (simülasyon) |
-| İş durumu akışı: hazır, işleniyor, başarılı, hata, iptal (hata mock'ta simüle edilir) | GPS, risk puanı, harita, rota, ekipler ve Model & Dataset Lab (yalnızca "Planlı" kartları) |
-| İstatistik/histogram/zaman çizelgesi hesapları (verilen sonuç üzerinden) | Kalıcı analiz geçmişi, backend sağlık/yetenek bilgisi |
+| Uygulanan özellik | Kapsam |
+|---|---|
+| Görüntü yükleme, EXIF yönü ve oranlı kutu/etiket görünümü | JPEG/PNG, 10 MiB, 25M piksel; gerçek HTTP yanıtındaki kutu/skorlar |
+| Senkron inference, health/capabilities, SHA256, ölçülmüş süre | FastAPI + süreç başına tek model; gerçek checkpoint ile yerel doğrulama bekliyor |
+| Eşik/sınıf/görünüm filtreleri, karşılaştırma, istatistikler | Mevcut tasarım korunur; mock açıkça DEMO etiketlidir |
+| Video ve iş ilerleme simülasyonu | Yalnız tarayıcı içi DEMO; sunucuda job/video endpoint’i yok |
+| Harita, rota, GPS, ekipler ve kalıcı geçmiş | Planlı; yeni inference başarısı olarak sunulmaz |
 
-MP4 oynatma tarayıcının H.264 desteğine bağlıdır; çözülemeyen dosya açık hata mesajıyla reddedilir. API taslağı: [docs/api-contract.md](docs/api-contract.md). Tasarım sistemi: [docs/frontend-design-system.md](docs/frontend-design-system.md).
+[Kanonik API sözleşmesi](docs/inference_api_contract.md) · [Kurulum, uvicorn/curl ve gerçek checkpoint ile yerel test](docs/inference_service.md) · [Tasarım sistemi](docs/frontend-design-system.md).
+
+## Gerçek inference servisini başlatma
+
+Önceden mevcut güvenilen `best.pt` dosyasını Git dışındaki `weights/best.pt` yoluna kopyalayın. Proje kökünde:
+
+```bash
+python -m pip install -r requirements-inference.txt
+export THERMA_CHECKPOINT="$PWD/weights/best.pt"
+export THERMA_DEVICE=cpu
+uvicorn src.api.app:create_app --factory --host 127.0.0.1 --port 8000 --workers 1
+```
+
+Swagger **http://localhost:8000/docs**. Ayrı terminalde `web/.env.local` içine `NEXT_PUBLIC_THERMA_API_MODE=http` ve `NEXT_PUBLIC_THERMA_API_URL=http://localhost:8000` yazıp `cd web && npm run dev` çalıştırın. Örnek: `curl http://localhost:8000/api/v1/detections -F 'image=@/path/thermal.png;type=image/png' -F 'confidence=0.25'`. CPU/CUDA ve Windows ayrıntıları çalıştırma belgesindedir. Servis için bağımlılıklar ayrı dosyadadır; araştırma notebook paketleri korunmuştur.
 
 ## Dosya ağacı
 
@@ -147,15 +161,15 @@ Notebook 01/02, HIT-UAV analizleri, veri dosyaları ve eski raporlar korunur. Ge
 | nbclient | Hücreleri baştan sona çalıştırma |
 | ipykernel | Python notebook çekirdeği |
 
-Testler standart `unittest` kullanır; pytest gerekmez. Aralıklar requirements.txt içindedir; tam ortam kilidi değildir. Her keşif raporu kullanılan sürümleri kaydeder. Eğitim bağımlılıkları sonraki aşamada, kullanıcı onaylı plana göre eklenecektir.
+Testler standart `unittest` kullanır; pytest gerekmez. Aralıklar requirements.txt içindedir; tam ortam kilidi değildir. Her keşif raporu kullanılan sürümleri kaydeder. Eğitim bağımlılıkları `requirements-training-colab.txt`, gerçek servis `requirements-inference.txt`, fake-model dahil bütün Python testleri `requirements-test.txt` içindedir.
 
 ## Doğrulama ve sınırlar
 
 Gerçekten çalıştırılan kontroller ve sonuçları [docs/validation.md](docs/validation.md) içinde kayıtlıdır. Sentetik testler gerçek HIT-UAV doğrulaması değildir.
 
-İlk Faz 1 tesliminde Zenodo ve WiSARD proje sitesine bu Cloud ortamından erişim politikayla engellendi. Bu nedenle Zenodo v1.2.1 kayıt ID'si/lisansı/checksum'ları ve WiSARD dağıtım sürümü/örnek bağlantısı henüz doğrulanamadı. Görüntü sayıları, çözünürlükler, DontCare ayrıntıları, gerçek etiket şeması ve split üyelikleri yerel veri üzerinde henüz ölçülmedi. Genel COCO/VOC adaptörlerinin gerçek dağıtımla uyumu da doğrulanmayı bekliyor.
+**Tarihsel Faz 1 kaydı (güncel durum değildir):** İlk Faz 1 tesliminde Zenodo ve WiSARD proje sitesine bu Cloud ortamından erişim politikayla engellendi. Bu nedenle Zenodo v1.2.1 kayıt ID'si/lisansı/checksum'ları ve WiSARD dağıtım sürümü/örnek bağlantısı henüz doğrulanamadı. Görüntü sayıları, çözünürlükler, DontCare ayrıntıları, gerçek etiket şeması ve split üyelikleri yerel veri üzerinde henüz ölçülmedi. Genel COCO/VOC adaptörlerinin gerçek dağıtımla uyumu da doğrulanmayı bekliyor.
 
-**Bir sonraki adım:** Notebook 02 ile mevcut Drive arşivindeki sayımları yeniden üretmek ve kalıcı kalite raporlarını incelemek; lisans/sızıntı incelemesini ayrıca tamamlamak. Eğitimden önce DontCare ve sızıntı/değerlendirme protokolü için kullanıcı onayı alınacaktır.
+**İlk Faz 1 teslimindeki sonraki adım (tarihsel):** Notebook 02 ile mevcut Drive arşivindeki sayımları yeniden üretmek ve kalıcı kalite raporlarını incelemek; lisans/sızıntı incelemesini ayrıca tamamlamak. Eğitimden önce DontCare ve sızıntı/değerlendirme protokolü için kullanıcı onayı alınacaktır.
 
 ## İlk YOLO11s eğitimi (Notebook 04)
 

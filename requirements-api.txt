@@ -1,0 +1,6 @@
+# Minimal serving dependencies, without torch/weights (also used by fake-model CI).
+fastapi>=0.115,<1
+pydantic>=2.7,<3
+uvicorn>=0.30,<1
+python-multipart>=0.0.18,<0.1
+Pillow>=10.4,<13

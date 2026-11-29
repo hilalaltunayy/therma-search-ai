@@ -18,7 +18,8 @@ export function isApiErrorEnvelope(v: unknown): v is ApiErrorEnvelope {
     isRecord(v.error) &&
     typeof v.error.code === "string" &&
     typeof v.error.message === "string" &&
-    typeof v.error.retryable === "boolean"
+    typeof v.error.retryable === "boolean" &&
+    isRecord(v.error.details)
   );
 }
 
@@ -45,7 +46,7 @@ export function assertAnalysisResult(v: unknown): AnalysisResult {
     throw invalid("Geçersiz analiz sonucu yanıtı.");
   }
   const { width, height } = v.media as { width?: unknown; height?: unknown };
-  if (typeof width !== "number" || typeof height !== "number" || width <= 0 || height <= 0) {
+  if (typeof width !== "number" || typeof height !== "number" || !Number.isFinite(width) || !Number.isFinite(height) || width <= 0 || height <= 0) {
     throw invalid("Sonuçta medya boyutu eksik veya geçersiz.");
   }
   let prev = -Infinity;
@@ -64,7 +65,7 @@ export function assertAnalysisResult(v: unknown): AnalysisResult {
       if (bw! <= 0 || bh! <= 0 || bx! < -eps || by! < -eps || bx! + bw! > width + eps || by! + bh! > height + eps) {
         throw invalid("Kutu, medya piksel sınırlarının dışında (koordinat konvansiyonu ihlali).");
       }
-      if (d.confidence < 0 || d.confidence > 1) throw invalid("Skor 0–1 aralığının dışında.");
+      if (!Number.isFinite(d.confidence) || d.confidence < 0 || d.confidence > 1) throw invalid("Skor 0–1 aralığının dışında.");
     }
   }
   return v as unknown as AnalysisResult;

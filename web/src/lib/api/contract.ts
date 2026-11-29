@@ -1,18 +1,8 @@
-/**
- * Therma Search AI — frontend ↔ FastAPI API sözleşmesi (taslak, sürüm v1).
- *
- * Bu dosya `docs/api-contract.md` ile birlikte okunmalıdır; ikisi uyumsuz kalırsa belge esas alınır.
- * Backend henüz YOKTUR: burada tanımlanan uç noktalar hiçbir sunucuda çalışmaz. Sözleşme, AI/backend
- * tarafıyla (Codex) üzerinde anlaşılana kadar *öneridir*.
- *
- * KOORDİNAT KONVANSİYONU (öneri — bilimsel koordinat kararı kullanıcı onayına tabidir):
- *   - Kutular ORİJİNAL medya karesinin piksel uzayındadır (ölçeklenmiş/letterbox kopya değil).
- *   - Orijin sol-üst; x sağa, y aşağı artar.
- *   - `x`,`y` = kutunun sol-üst köşesi; `width`,`height` = piksel boyutu (xywh). Normalize değildir.
- *   - Geçerli kutu: 0 ≤ x, 0 ≤ y, width > 0, height > 0, x+width ≤ media.width, y+height ≤ media.height.
- *   - Açılı (rotated) kutu yoktur.
+/** Canonical HTTP wire contract: docs/inference_api_contract.md.
+ * Snake_case/xyxy wire types below; remaining camelCase types are LOCAL UI view models.
+ * UI Job is a browser lifecycle record, not a server job API. Mock simulates video/jobs;
+ * real HTTP v1 only performs synchronous single-image detection.
  */
-
 export const API_VERSION = "v1" as const;
 
 /** Sonucun kaynağı. `mock` değerleri ASLA gerçek model tahmini gibi sunulmamalıdır. */
@@ -72,6 +62,7 @@ export interface ModelInfo {
   /** Ağırlık/kayıt sürümü; mock için null. */
   version: string | null;
   classes: ModelClass[];
+  sha256?: string;
 }
 
 export interface AnalysisTiming {
@@ -118,13 +109,13 @@ export interface Job {
   finishedAt: string | null;
   /** Yalnızca `failed`. */
   error: ApiError | null;
-  /** `succeeded` olduğunda sonuç bu işaretçiyle alınır: GET /api/v1/jobs/{id}/result. */
+  /** UI içinde tamamlanan sonuç göstergesi; HTTP job endpoint’i yoktur. */
   resultAvailable: boolean;
 }
 
-/** İstek parametreleri (multipart `options` alanı, JSON). */
+/** UI seçenekleri. HTTP adaptörü minConfidence değerini multipart confidence alanına çevirir. */
 export interface AnalysisOptions {
-  /** 0–1. Backend bu değerin altındaki tespitleri döndürmez. Varsayılan 0.1. */
+  /** 0–1. Backend bu değerin altındaki tespitleri döndürmez. Varsayılan 0.25. */
   minConfidence?: number;
   /** Yalnızca video: her N. kareyi analiz et (≥1). Varsayılan 1. */
   frameStride?: number;
@@ -139,6 +130,7 @@ export interface Capabilities {
 
 export interface UploadLimits {
   maxImageBytes: number;
+  maxImagePixels?: number;
   maxVideoBytes: number;
   maxVideoDurationSeconds: number;
   imageMimeTypes: string[];
@@ -162,6 +154,9 @@ export interface ServiceHealth {
 
 /** Sunucunun döndürebileceği hata kodları. */
 export type ServerErrorCode =
+  | "pixel_limit_exceeded"
+  | "not_found"
+  | "method_not_allowed"
   | "invalid_request"
   | "unsupported_media_type"
   | "file_too_large"
@@ -225,7 +220,7 @@ export interface AnalysisService {
   readonly mode: "mock" | "http";
   getCapabilities(opts?: RequestOptions): Promise<Capabilities>;
   getHealth(opts?: RequestOptions): Promise<ServiceHealth>;
-  /** Medya türüne göre görüntü ya da video işi oluşturur. */
+  /** HTTP: tek senkron görüntü isteği, tamamlanmış yerel UI kaydı. Mock: demo yaşam döngüsü. */
   createAnalysis(input: CreateAnalysisInput, opts?: RequestOptions): Promise<Job>;
   getJob(jobId: string, opts?: RequestOptions): Promise<Job>;
   getResult(jobId: string, opts?: RequestOptions): Promise<AnalysisResult>;
@@ -237,11 +232,52 @@ export interface AnalysisService {
   };
 }
 
-/** Önerilen varsayılan limitler. Gerçek değerleri backend `capabilities` ile bildirir. */
+/** Gerçek HTTP v1 için güvenli fallback. Mock video desteği ayrı DEMO limitleridir. */
 export const DEFAULT_UPLOAD_LIMITS: UploadLimits = {
-  maxImageBytes: 20 * 1024 * 1024,
-  maxVideoBytes: 500 * 1024 * 1024,
-  maxVideoDurationSeconds: 600,
-  imageMimeTypes: ["image/jpeg", "image/png", "image/webp"],
-  videoMimeTypes: ["video/mp4", "video/webm", "video/quicktime"],
+  maxImageBytes: 10 * 1024 * 1024,
+  maxImagePixels: 25_000_000,
+  maxVideoBytes: 0,
+  maxVideoDurationSeconds: 0,
+  imageMimeTypes: ["image/jpeg", "image/png"],
+  videoMimeTypes: [],
 };
+
+
+/** HTTP JSON wire types: single canonical schema; never post UI AnalysisResult/Job. */
+export interface WireModel {
+  name: "yolo11s";
+  version: string;
+  sha256: string;
+}
+export interface InferenceResponse {
+  schema_version: "1.0";
+  image: { width: number; height: number };
+  detections: { bbox_xyxy: [number, number, number, number]; confidence: number; class_id: 0; class_name: "Person" }[];
+  metadata: {
+    request_id: string;
+    provenance: "model";
+    model: WireModel;
+    timing: { processing_ms: number; measured: true };
+    confidence_threshold: number;
+    imgsz: 640;
+    nms_iou: 0.7;
+    max_det: 300;
+    coordinate_space: "exif_oriented_original_pixels";
+    exif_orientation_applied: number;
+  };
+}
+export interface WireCapabilities {
+  schema_version: "1.0";
+  api_version: "v1";
+  provenance: "model";
+  model: WireModel | null;
+  classes: { "0": "Person" };
+  limits: { max_image_bytes: number; max_image_pixels: number; image_mime_types: string[]; video_supported: false };
+  inference: { confidence_default: 0.25; imgsz: 640; nms_iou: 0.7; max_det: 300; coordinate_space: "exif_oriented_original_pixels"; synchronous: true };
+}
+export interface WireHealth {
+  schema_version: "1.0";
+  status: "ok";
+  model_loaded: true;
+  model: WireModel;
+}
