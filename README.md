@@ -300,7 +300,7 @@ Yeni hata kategorileri, küçük nesne recall’u, confidence/kontrast/boyut da�
 
 <br>
 
-Faz 07 kontrollü eğitim hazırlığı: [Notebook 07](notebooks/07_hit_uav_controlled_training.ipynb) ve [gerçek baseline ayarları/Colab talimatları](docs/phase07_controlled_training.md). Varsayılan Tümünü çalıştır hazırlık + GPU bellek preflight yapar; eğitim kapısı kapalıdır.
+Faz 07 kontrollü eğitim hazırlığı: [Notebook 07](notebooks/07_hit_uav_controlled_training.ipynb) ve [gerçek baseline ayarları/Colab talimatları](docs/phase07_controlled_training.md). Güncel Notebook 07, Drive kesintisi sonrası **salt okunur kurtarma denetimi** yapar; GPU preflight/eğitim ayrıca açık onay gerektirir. [Checkpoint kurtarma ve dayanıklı kayıt rehberi](docs/phase07_checkpoint_recovery.md). Tamamlanan C0/A1 korunur.
 
 </details>
 
