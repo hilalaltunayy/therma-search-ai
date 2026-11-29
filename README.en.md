@@ -39,7 +39,7 @@ A computer engineering capstone project for deep learning based person detection
 
 <table>
   <tr>
-    <td width="50%"><img src="assets/readme/screenshots/01-detection-workspace.png" alt="Detection Workspace — upload area and analysis task panel"><br><sub><b>Detection Workspace</b> · file upload, analysis task, confidence threshold</sub></td>
+    <td width="50%"><img src="assets/readme/screenshots/01-detection-workspace.webp" alt="Detection Workspace — upload area and analysis task panel"><br><sub><b>Detection Workspace</b> · file upload, analysis task, confidence threshold</sub></td>
     <td width="50%"><img src="assets/readme/screenshots/02-detection-analytics.webp" alt="Detection Analytics — empty state before any analysis"><br><sub><b>Detection Analytics</b> · no sample values are shown without real data</sub></td>
   </tr>
   <tr>

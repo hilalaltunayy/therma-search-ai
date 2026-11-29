@@ -39,7 +39,7 @@ Termal İHA görüntülerinde derin öğrenmeyle insan tespiti için bilgisayar 
 
 <table>
   <tr>
-    <td width="50%"><img src="assets/readme/screenshots/01-detection-workspace.png" alt="Detection Workspace — dosya yükleme alanı ve analiz görevi paneli"><br><sub><b>Detection Workspace</b> · dosya yükleme, analiz görevi, güven eşiği</sub></td>
+    <td width="50%"><img src="assets/readme/screenshots/01-detection-workspace.webp" alt="Detection Workspace — dosya yükleme alanı ve analiz görevi paneli"><br><sub><b>Detection Workspace</b> · dosya yükleme, analiz görevi, güven eşiği</sub></td>
     <td width="50%"><img src="assets/readme/screenshots/02-detection-analytics.webp" alt="Detection Analytics — analiz sonucu yokken boş durum"><br><sub><b>Detection Analytics</b> · gerçek veri olmadan örnek değer gösterilmez</sub></td>
   </tr>
   <tr>
