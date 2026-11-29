@@ -1,10 +1,71 @@
-# THERMA SEARCH AI
+<div align="center">
+
+<img src="assets/readme/hero.svg" width="100%" alt="Therma Search AI — termal İHA görüntülerinde derin öğrenmeyle insan tespiti">
+
+<a href="README.md"><img src="https://img.shields.io/badge/T%C3%BCrk%C3%A7e-aktif-22D3EE?style=for-the-badge&labelColor=0B1426" alt="Türkçe (aktif)"></a>&nbsp;<a href="README.en.md"><img src="https://img.shields.io/badge/English-switch-C9B5F7?style=for-the-badge&labelColor=0B1426" alt="Switch to English"></a>
+
+<br>
+
+![Python](https://img.shields.io/badge/Python-3.10+-A8D9FA?style=flat-square&logo=python&logoColor=A8D9FA&labelColor=16243A) ![YOLO11s](https://img.shields.io/badge/YOLO11s-baseline-F6D58E?style=flat-square&logo=ultralytics&logoColor=F6D58E&labelColor=16243A) ![Next.js](https://img.shields.io/badge/Next.js-App_Router-C9B5F7?style=flat-square&logo=nextdotjs&logoColor=C9B5F7&labelColor=16243A) ![TypeScript](https://img.shields.io/badge/TypeScript-strict-A8D9FA?style=flat-square&logo=typescript&logoColor=A8D9FA&labelColor=16243A) ![Tailwind](https://img.shields.io/badge/Tailwind_CSS-v4-C9B5F7?style=flat-square&logo=tailwindcss&logoColor=C9B5F7&labelColor=16243A) ![Colab](https://img.shields.io/badge/Google_Colab-notebooks-F6D58E?style=flat-square&logo=googlecolab&logoColor=F6D58E&labelColor=16243A) ![Durum](https://img.shields.io/badge/aray%C3%BCz-DEMO_%2F_MOCK-F6D58E?style=flat-square&labelColor=16243A)
+
+</div>
+
+<br>
+
+## ◉ Proje hakkında
 
 Termal İHA görüntülerinde derin öğrenmeyle insan tespiti için bilgisayar mühendisliği bitirme projesi. Uzun vadede afet sonrası bölgesel arama-kurtarma önceliklendirmesi, haritalama ve erişilebilir rota önerilerine temel oluşturacaktır.
 
-**Güncel durum:** HIT-UAV/WiSARD keşif altyapısı, gerçek Colab YOLO11s baseline eğitim/değerlendirme çalışmaları ve Faz 06 hata analizi mevcuttur; Faz 07 kontrollü eğitim hazırlığı tamamlanmıştır. Güvenilen yerel checkpoint ile tek görüntü FastAPI inference servisi ve frontend HTTP bağlantısı uygulanmıştır. Ağırlıklar/veri GitHub’da tutulmaz. Bu API teslimindeki doğrulamalar fake modelle yapılmıştır; gerçek checkpoint ile yeni servis sonucu ölçülmemiştir. RF-DETR karşılaştırması sonraki araştırma aşamasıdır.
+> [!NOTE]
+> **Faz 1 teslimi:** Modüler Python altyapısı ve HIT-UAV keşif araçları. Bu teslimde henüz eğitim, model ağırlığı, model metriği veya gerçek veri seti ölçümü yoktu. YOLO11s ile başlanması, ardından RF-DETR Small karşılaştırılması planlandı.
+>
+> **Güncel durum:** YOLO11s eğitimi (Notebook 04), WiSARD dış değerlendirmesi (Notebook 05) ve hata analizi (Notebook 06) eklendi; Faz 07 kontrollü eğitim hazırlığı aşamasında. RF-DETR Small karşılaştırması hâlâ planlı. Ayrıntılar aşağıdaki [notebook fazlarında](#-notebook-fazları). Tek görüntü için senkron FastAPI servisi ve frontend HTTP entegrasyonu da uygulanmıştır; gerçek `best.pt` ile uçtan uca test henüz yapılmamıştır.
 
-## Başlangıç
+<img src="assets/readme/pipeline-tr.svg" width="100%" alt="İşleyiş: termal İHA görüntüsü → derin öğrenme tespiti → arama-kurtarma önceliklendirme">
+
+<div align="center">
+
+| 🚀 Başla | 💻 Ürün | 🧪 Araştırma | 📚 Referans |
+| :---: | :---: | :---: | :---: |
+| [Başlangıç](#-başlangıç) | [Arayüz](#-arayüz) | [Notebook fazları](#-notebook-fazları) | [Bağımlılıklar](#-bağımlılıklar) |
+| [Web uygulaması](#-web-uygulaması-faz-2-web) | [Gerçek ve mock](#gerçek-ve-mock) | [Yol haritası](#-yol-haritası) | [Doğrulama ve sınırlar](#-doğrulama-ve-sınırlar) |
+| [Dosya ağacı](#-dosya-ağacı) | [Backend ve API](#-backend-ve-api) | | [Codex ve Claude Code](#-codex-ve-claude-code) |
+
+</div>
+
+## 💻 Arayüz
+
+**Mevcut arayüz** — backend bağlı değilken DEMO / MOCK modunda.
+
+<table>
+  <tr>
+    <td width="50%"><img src="assets/readme/screenshots/01-detection-workspace.webp" alt="Detection Workspace — dosya yükleme alanı ve analiz görevi paneli"><br><sub><b>Detection Workspace</b> · dosya yükleme, analiz görevi, güven eşiği</sub></td>
+    <td width="50%"><img src="assets/readme/screenshots/02-detection-analytics.webp" alt="Detection Analytics — analiz sonucu yokken boş durum"><br><sub><b>Detection Analytics</b> · gerçek veri olmadan örnek değer gösterilmez</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="assets/readme/screenshots/03-search-rescue.webp" alt="Search & Rescue — planlı modül kartları"><br><sub><b>Search &amp; Rescue</b> · ikinci dönem modülleri, "Planlı · veri yok"</sub></td>
+    <td width="50%"><img src="assets/readme/screenshots/04-model-dataset-lab.webp" alt="Model & Dataset Lab — planlı mühendislik kartları"><br><sub><b>Model &amp; Dataset Lab</b> · beklenen kaynak raporlarını listeler</sub></td>
+  </tr>
+</table>
+
+> [!IMPORTANT]
+> Aşağıdaki iki görsel **hedef tasarım / konsepttir**: model ve backend bağlandığında arayüzün nasıl görüneceğini gösterir. Görsellerdeki tespitler, skorlar ve "API bağlı / Model yüklendi" durumu gerçek bir çalıştırmanın çıktısı değildir.
+
+<table>
+  <tr>
+    <td width="50%"><img src="assets/readme/screenshots/05-concept-workspace.webp" alt="Konsept: termal görüntüde iki kişi tespiti"><br><sub><b>Konsept</b> · termal görüntüde Person kutuları</sub></td>
+    <td width="50%"><img src="assets/readme/screenshots/06-concept-analytics.webp" alt="Konsept: analiz özeti, skor dağılımı ve geçmiş"><br><sub><b>Konsept</b> · analiz özeti, skor dağılımı, geçmiş</sub></td>
+  </tr>
+</table>
+
+## 🧭 Yol haritası
+
+<img src="assets/readme/roadmap-tr.svg" width="100%" alt="Yol haritası: Notebook 01–06 ve web arayüzü tamamlandı, Faz 07 devam ediyor; RF-DETR, FastAPI bağlantısı ve arama-kurtarma modülleri planlı">
+
+> [!NOTE]
+> Yol haritası görseli PR #14 aşamasını korur. FastAPI bağlantısının güncel uygulama ve doğrulama durumu [Backend ve API](#-backend-ve-api) bölümündedir.
+
+## 🚀 Başlangıç
 
 Python **3.10+** ve CPU yeterlidir. Proje kökünde:
 
@@ -16,9 +77,10 @@ python -m unittest discover -s tests -v
 python tests/validate_notebook.py
 ```
 
-Windows etkinleştirme komutu: `.venv\Scripts\activate`. Notebook doğrulayıcı küçük sentetik veriler üretir; veri seti veya model indirmez. Çıktıları Git'e alınmayan `outputs/validation/` altına yazar.
+> [!TIP]
+> Windows etkinleştirme komutu: `.venv\Scripts\activate`. Notebook doğrulayıcı küçük sentetik veriler üretir; veri seti veya model indirmez. Çıktıları Git'e alınmayan `outputs/validation/` altına yazar.
 
-## Web uygulaması (Faz 2, `web/`)
+## 🌐 Web uygulaması (Faz 2, `web/`)
 
 Therma Search AI operasyon arayüzü: Next.js (App Router) + React + TypeScript (strict) + Tailwind CSS v4. Python projesinden bağımsızdır; Node.js **20.9+** gerekir.
 
@@ -37,76 +99,151 @@ npm run typecheck
 npm test                         # vitest birim testleri
 ```
 
-**Mod seçimi:** Varsayılan `mock`, tarayıcı içi **DEMO / MOCK DATA** servisidir; kutular/skorlar yapay, süre simülasyondur ve dosya gönderilmez. `NEXT_PUBLIC_THERMA_API_MODE=http` ile tek JPEG/PNG için gerçek senkron API kullanılır. Önceden mevcut güvenilen YOLO11s Person checkpoint’i gerekir; servis indirme/eğitim başlatmaz ve HTTP hatasında mock'a geçmez. Video/WebP ve job simülasyonu yalnız DEMO modundadır.
+> [!WARNING]
+> **Mod ayrımı:** Varsayılan `mock` modunda tarayıcı içi **DEMO / MOCK DATA** servisi çalışır: yüklediğiniz dosya gerçekten önizlenir/oynatılır, ancak kutular ve skorlar **yapay, tohumlu rastgele** değerlerdir ve görüntü içeriğiyle ilgisi yoktur; süreler simülasyondur. Mock modunda dosyalar hiçbir yere gönderilmez. `NEXT_PUBLIC_THERMA_API_MODE=http` (`web/.env.example`) tek JPEG/PNG için uygulanan senkron FastAPI servisini kullanır; güvenilen yerel Person YOLO11s checkpoint'i gerekir. Fake modelle HTTP entegrasyon testleri geçti; **gerçek `best.pt` ile uçtan uca test henüz yapılmadı**. HTTP hatasında mock'a geçilmez; video/job simülasyonu yalnız DEMO modundadır.
 
-| Uygulanan özellik | Kapsam |
-|---|---|
-| Görüntü yükleme, EXIF yönü ve oranlı kutu/etiket görünümü | JPEG/PNG, 10 MiB, 25M piksel; gerçek HTTP yanıtındaki kutu/skorlar |
-| Senkron inference, health/capabilities, SHA256, ölçülmüş süre | FastAPI + süreç başına tek model; gerçek checkpoint ile yerel doğrulama bekliyor |
-| Eşik/sınıf/görünüm filtreleri, karşılaştırma, istatistikler | Mevcut tasarım korunur; mock açıkça DEMO etiketlidir |
-| Video ve iş ilerleme simülasyonu | Yalnız tarayıcı içi DEMO; sunucuda job/video endpoint’i yok |
-| Harita, rota, GPS, ekipler ve kalıcı geçmiş | Planlı; yeni inference başarısı olarak sunulmaz |
+### Gerçek ve mock
 
-[Kanonik API sözleşmesi](docs/inference_api_contract.md) · [Kurulum, uvicorn/curl ve gerçek checkpoint ile yerel test](docs/inference_service.md) · [Tasarım sistemi](docs/frontend-design-system.md).
+Aşağıdaki tablo PR #14 görsellerindeki varsayılan DEMO kapsamını korur. HTTP modunda model çıkarımı, kutular, skorlar, ölçülmüş süre ve health/capabilities artık servis tarafından sağlanır; kalıcı geçmiş/GPS/rota hâlâ planlıdır. Gerçek checkpoint ile uçtan uca doğrulama beklenmektedir.
 
-## Gerçek inference servisini başlatma
+| ✅ Gerçek (çalışır) | 🧪 Mock / henüz yok |
+| --- | --- |
+| Dosya seçme/sürükleme, tür-boyut doğrulaması, görüntü/video önizleme ve oynatma | Tespit kutuları ve skorlar (yapay) |
+| Eşik filtresi, kutu/etiket/sınıf anahtarları, orijinal/işlenmiş/bölünmüş görünüm | Model çıkarımı, işlem süresi (simülasyon) |
+| İş durumu akışı: hazır, işleniyor, başarılı, hata, iptal (hata mock'ta simüle edilir) | GPS, risk puanı, harita, rota, ekipler ve Model & Dataset Lab (yalnızca "Planlı" kartları) |
+| İstatistik/histogram/zaman çizelgesi hesapları (verilen sonuç üzerinden) | Kalıcı analiz geçmişi, backend sağlık/yetenek bilgisi |
 
-Önceden mevcut güvenilen `best.pt` dosyasını Git dışındaki `weights/best.pt` yoluna kopyalayın. Proje kökünde:
+DEMO modundaki MP4 oynatma tarayıcının H.264 desteğine bağlıdır; çözülemeyen dosya açık hata mesajıyla reddedilir. Eski taslak bağlantısı: [docs/api-contract.md](docs/api-contract.md) artık [tek kanonik sözleşmeye](docs/inference_api_contract.md) yönlendirir. Tasarım sistemi: [docs/frontend-design-system.md](docs/frontend-design-system.md).
+
+## 🔌 Backend ve API
+
+| Özellik | İlk gerçek sürüm |
+| --- | --- |
+| Tek görüntü | Senkron `POST /api/v1/detections`; multipart `image`, isteğe bağlı `confidence=0.25` |
+| Sağlık / yetenekler | `GET /api/v1/health`, `GET /api/v1/capabilities` |
+| Doğrulama | JPEG/PNG, en fazla **10 MiB / 25 milyon piksel**; EXIF yönü uygulanır |
+| Çıktı | Person=0, yönlendirilmiş orijinal piksel `bbox_xyxy`; gerçek checkpoint SHA256/sürüm ve ölçülmüş işlem süresi |
+| Sınırlar | Video/asenkron job endpoint'i yok; model/veri indirme veya eğitim başlatılmaz |
+
+> [!IMPORTANT]
+> Otomatik doğrulamalar **fake model** kullanır. Gerçek `best.pt` checkpoint'i ile uçtan uca test henüz yapılmadı; model accuracy/latency başarısı iddia edilmez. Mevcut araştırma metrikleri ayrı deneylerin sonuçlarıdır.
+
+Güvenilen yerel `best.pt` dosyasını Git dışındaki `weights/best.pt` konumuna önceden kopyalayın. Etkin Python ortamında, proje kökünden:
 
 ```bash
 python -m pip install -r requirements-inference.txt
 export THERMA_CHECKPOINT="$PWD/weights/best.pt"
 export THERMA_DEVICE=cpu
+export THERMA_CORS_ORIGINS=http://localhost:3000
 uvicorn src.api.app:create_app --factory --host 127.0.0.1 --port 8000 --workers 1
 ```
 
-Swagger **http://localhost:8000/docs**. Ayrı terminalde `web/.env.local` içine `NEXT_PUBLIC_THERMA_API_MODE=http` ve `NEXT_PUBLIC_THERMA_API_URL=http://localhost:8000` yazıp `cd web && npm run dev` çalıştırın. Örnek: `curl http://localhost:8000/api/v1/detections -F 'image=@/path/thermal.png;type=image/png' -F 'confidence=0.25'`. CPU/CUDA ve Windows ayrıntıları çalıştırma belgesindedir. Servis için bağımlılıklar ayrı dosyadadır; araştırma notebook paketleri korunmuştur.
+Swagger: **http://localhost:8000/docs**. Örnek istek:
 
-## Dosya ağacı
+```bash
+curl --fail-with-body http://localhost:8000/api/v1/detections \
+  -F 'image=@/absolute/path/thermal.png;type=image/png' \
+  -F 'confidence=0.25'
+```
+
+`web/.env.local` içine aşağıdakileri yazıp Next.js'i yeniden başlatın (`cd web && npm ci && npm run dev`):
+
+```dotenv
+NEXT_PUBLIC_THERMA_API_MODE=http
+NEXT_PUBLIC_THERMA_API_URL=http://localhost:8000
+```
+
+[📘 Kurulum · Windows/CUDA · gerçek checkpoint ile kontrol](docs/inference_service.md) · [🔗 Kanonik sözleşme](docs/inference_api_contract.md) · [✅ Çalıştırılmış doğrulamalar](docs/validation_inference_service.md)
+
+Python/web kontrolleri ve `python tests/run_api_web_integration.py` fake-model canlı HTTP testleri için çalıştırılır. Model ağırlıkları kullanıcıdan HTTP üzerinden alınmaz, Git'e eklenmez; eski checkpoint/veri/raporlar korunur. Docker ve ONNX ayrı sonraki aşamalardır.
+
+## 🌳 Dosya ağacı
+
+<img src="assets/readme/structure-tr.svg" width="100%" alt="Depo yapısı şeması: Python çekirdeği (src/data, src/training, src/evaluation), araştırma akışı (notebooks, configs, tests), ürün ve doküman (web, docs, kök dosyalar)">
+
+<details>
+<summary><b>Metin olarak tam dosya ağacı</b> (kopyalamak için)</summary>
 
 ```text
 therma-search-ai/
-├── README.md
-├── AGENTS.md
-├── CLAUDE.md
+├── README.md · README.en.md
+├── AGENTS.md · CLAUDE.md
 ├── requirements.txt
+├── requirements-colab.txt
+├── requirements-training-colab.txt
+├── requirements-api.txt · requirements-inference.txt · requirements-test.txt
 ├── .gitignore
-├── web/                     # Faz 2 web uygulaması (Next.js)
+├── .github/workflows/readme-change-audit.yml
+├── .github/workflows/inference-tests.yml
+├── assets/readme/                 # README görselleri
+├── web/                           # Faz 2 web uygulaması (Next.js)
+│   └── src/ app · components · features · lib · state · config
 ├── configs/
-│   └── hit_uav.example.json
+│   ├── hit_uav.example.json
+│   └── phase07_experiment_matrix.json
 ├── docs/
-│   ├── api-contract.md
+│   ├── api-contract.md · inference_api_contract.md
+│   ├── inference_service.md · validation_inference_service.md
 │   ├── frontend-design-system.md
-│   ├── dataset_sources.md
-│   ├── research_decisions.md
-│   └── validation.md
+│   ├── dataset_sources.md · research_decisions.md
+│   ├── leakage_review.md · wisard_exploration.md
+│   ├── yolo11s_baseline.md · wisard_external_evaluation.md
+│   ├── phase06_error_analysis.md · phase06_evidence_review.md
+│   ├── phase07_controlled_training.md · phase07_experiment_matrix.md
+│   └── validation*.md             # doğrulama kayıtları
 ├── notebooks/
-│   └── 01_hit_uav_exploration.ipynb
+│   ├── 01_hit_uav_exploration.ipynb
+│   ├── 02_hit_uav_real_audit.ipynb
+│   ├── 03_wisard_exploration.ipynb
+│   ├── 04_hit_uav_yolo_training.ipynb
+│   ├── 05_wisard_external_evaluation.ipynb
+│   ├── 06_hit_uav_error_analysis.ipynb
+│   └── 07_hit_uav_controlled_training.ipynb
 ├── src/
 │   ├── __init__.py
+│   ├── api/                       # FastAPI: app.py · images.py · schemas.py
 │   ├── data/
-│   │   ├── __init__.py
-│   │   ├── inventory.py
-│   │   ├── annotations.py
-│   │   ├── audit.py
-│   │   ├── download.py
-│   │   └── exploration.py
+│   │   ├── inventory.py · annotations.py · audit.py
+│   │   ├── download.py · exploration.py
+│   │   ├── hit_uav.py · hit_uav_archive.py · hit_uav_reports.py
+│   │   ├── leakage.py · leakage_reports.py
+│   │   └── wisard.py · wisard_reports.py · wisard_sample*.py
 │   ├── training/
-│   │   └── __init__.py
+│   │   ├── baseline.py · hit_uav_yolo.py
+│   │   └── phase07_plan.py · phase07_runtime.py
 │   └── evaluation/
-│       └── __init__.py
+│       ├── inference.py · person_detection.py · native_preflight.py
+│       ├── error_analysis.py · phase06*.py
+│       └── wisard_external*.py
 └── tests/
-    ├── test_data.py
-    └── validate_notebook.py
+    ├── test_*.py                  # unittest
+    └── validate_*.py              # notebook doğrulayıcıları
 ```
 
-`training/` ve `evaluation/` yalnızca yer tutucudur. `data/`, `outputs/`, `.venv/`, büyük görüntü/arşivler ve model ağırlıkları yok sayılır. Commit öncesi `git status --short` ile dosyaları ayrıca kontrol edin.
+</details>
 
-## Codex ve Claude Code
+`data/`, `outputs/`, `.venv/`, büyük görüntü/arşivler ve model ağırlıkları yok sayılır. Commit öncesi `git status --short` ile dosyaları ayrıca kontrol edin.
 
-[AGENTS.md](AGENTS.md) ortak kuralların tek ana kaynağıdır. Codex bu dosyayı proje talimatı olarak kullanır. [CLAUDE.md](CLAUDE.md) ilk satırdaki `@AGENTS.md` ile aynı kuralları Claude Code'a aktarır; ardından yalnızca Claude Code'a özgü kısa kullanım notları bulunur. Ortak kuralları değiştirirken AGENTS.md güncellenir; iki dosyada kopya kurallar tutulmaz. Claude API, MCP, hook veya otomasyon kurulmadı.
+<sub>Faz 1 tesliminde `training/` ve `evaluation/` yalnızca yer tutucuydu; sonraki fazlarda yukarıdaki modüller eklendi.</sub>
 
-## Colab'da notebook'u çalıştırma
+## 🧪 Notebook fazları
+
+| Faz | Notebook | Ne yapar | Çalışma zamanı | Aç |
+| :---: | --- | --- | :---: | :---: |
+| **01** | `01_hit_uav_exploration` | HIT-UAV keşfi: dosya ağacı, ham etiketler, sayım ve kalite | CPU | [Kurulum ↓](#01--colabda-notebooku-çalıştırma) |
+| **02** | `02_hit_uav_real_audit` | Drive ZIP'inden gerçek veri denetimi, etiketsiz görüntüler, sızıntı denetimi | CPU | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/hilalaltunayy/therma-search-ai/blob/feature/hit-uav-leakage-review/notebooks/02_hit_uav_real_audit.ipynb) |
+| **03** | `03_wisard_exploration` | WiSARD IR/VIS örneği: bütünlük, eşleştirme hipotezleri, benzerlik | CPU | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/hilalaltunayy/therma-search-ai/blob/main/notebooks/03_wisard_exploration.ipynb) |
+| **04** | `04_hit_uav_yolo_training` | Person-only YOLO11s eğitimi ve ayrı test | GPU | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/hilalaltunayy/therma-search-ai/blob/main/notebooks/04_hit_uav_yolo_training.ipynb) |
+| **05** | `05_wisard_external_evaluation` | WiSARD IR zero-shot dış değerlendirme | GPU (tercihen) | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/hilalaltunayy/therma-search-ai/blob/main/notebooks/05_wisard_external_evaluation.ipynb) |
+| **06** | `06_hit_uav_error_analysis` | Validation hata analizi ve kontrollü deney planı | GPU (tercihen) | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/hilalaltunayy/therma-search-ai/blob/main/notebooks/06_hit_uav_error_analysis.ipynb) |
+| **07** | `07_hit_uav_controlled_training` | Kontrollü eğitim hazırlığı ve GPU bellek preflight; eğitim kapısı kapalı | GPU | [Notebook ↗](notebooks/07_hit_uav_controlled_training.ipynb) |
+
+Her fazın tam açıklaması aşağıda; başlığa tıklayarak açın.
+
+<details>
+<summary><b>01 · Colab'da notebook'u çalıştırma</b></summary>
+
+<a id="01--colabda-notebooku-çalıştırma"></a>
 
 1. `notebooks/01_hit_uav_exploration.ipynb` dosyasını Colab'a yükleyin veya kendi GitHub deponuzdan açın. CPU çalışma zamanı seçin.
 2. **Proje kodunun tamamını** `/content/therma-search-ai` içine yükleyin veya kendi depo URL'nizle klonlayın. Notebook'u tek başına yüklemek `src/` modüllerini sağlamaz. Bu işlem veri setini sağlamaz.
@@ -118,7 +255,12 @@ therma-search-ai/
 
 Ayrıntılı kaynak/sürüm durumu ve WiSARD küçük örnek seçeneği: [docs/dataset_sources.md](docs/dataset_sources.md). Koordinat, sınıf sayımı ve metodoloji kararları: [docs/research_decisions.md](docs/research_decisions.md).
 
-## Drive arşiviyle otomatik gerçek veri denetimi (Notebook 02)
+</details>
+
+<details>
+<summary><b>02 · Drive arşiviyle otomatik gerçek veri denetimi</b></summary>
+
+<br>
 
 [02_hit_uav_real_audit.ipynb](notebooks/02_hit_uav_real_audit.ipynb) mevcut ZIP'i **indirmeden ve tamamen çıkarmadan** okur. Kullanıcının Colab'da doğruladığı `annotation`, `filename`, piksel `xywh` ve 0–4 sınıf eşlemesi için ayrı HIT-UAV adaptörü kullanır. Notebook 01 ve genel COCO/VOC okuyucuları korunmuştur.
 
@@ -131,7 +273,12 @@ Ayrıntılı kaynak/sürüm durumu ve WiSARD küçük örnek seçeneği: [docs/d
 
 Bu geliştirme ortamında gerçek Drive arşivi erişilebilir değildir; yeni akış sentetik ZIP ile sınanmıştır. Kullanıcının önceki MD5 doğrulaması metadata'da **kullanıcı beyanı** olarak saklanır; bu çalıştırmada yeniden MD5 hesaplandığı iddia edilmez. Okunan üyelerde ZIP CRC denetlenir. Raporlama ve kapsam ayrıntıları notebook'tadır.
 
-## Notebook 02: etiketsiz görüntüler ve sızıntı denetimi
+</details>
+
+<details>
+<summary><b>02 · Etiketsiz görüntüler ve sızıntı denetimi (bölüm 9–11)</b></summary>
+
+<br>
 
 Notebook 02'nin sonuna **9–11. bölümler** eklendi; Notebook 01 değişmedi. Güncel notebook'u açıp ilk kurulum/Drive/ZIP hücreleriyle mevcut analizi çalıştırın; ardından **9 · yapılandırma**, **10 · tarama/kayıt**, **11 · görsel inceleme** hücrelerini sırayla çalıştırın. Yeni bölümler `src/data/leakage.py` ve `leakage_reports.py` modüllerini kullanır; bootstrap kod referansı bu modülleri içeren sürüme sabitlenir. Yeni notebook'u temiz Colab CPU çalışma zamanında açın.
 
@@ -141,7 +288,12 @@ Kaynak ZIP'teki görüntü dosya baytları ve ayrıca doğal mod/boyut/pikseller
 
 Yeni paket aynı Drive kökünde `run_leakage_.../` dizinine kaydedilir: contact sheet PNG'leri, manuel CSV, hash envanteri, exact çift CSV/tüm grup JSON'u, near aday CSV'si, en fazla 12 çift görseli, dosya adı hipotezleri ve kapsam/hata/limit/kaynak bilgili özet JSON. Eski raporlar ve kullanıcı kararları korunur. Tüm split-dışı okunabilir çiftler taranır; CSV sınırına ulaşılırsa toplam ve kesilme durumu açıkça kaydedilir. Ayrıntılar: [docs/leakage_review.md](docs/leakage_review.md).
 
-## WiSARD: Tümünü çalıştır (Notebook 03)
+</details>
+
+<details>
+<summary><b>03 · WiSARD: Tümünü çalıştır</b></summary>
+
+<br>
 
 [Notebook 03’ü Colab’da açın](https://colab.research.google.com/github/hilalaltunayy/therma-search-ai/blob/main/notebooks/03_wisard_exploration.ipynb), CPU çalışma zamanında **Çalışma zamanı → Tümünü çalıştır** seçin. İlk Drive bağlantısında Google erişim izni gerekebilir. Hücre, regex, PairingSpec/LabelSpec veya kare numarası girmeniz gerekmez.
 
@@ -151,27 +303,12 @@ IR n ↔ VIS n ve IR n ↔ VIS n−1 ayrı raporlanır. Tercih **geçici hipotez
 
 Notebook 01/02, HIT-UAV analizleri, veri dosyaları ve eski raporlar korunur. Gerçek WiSARD ZIP’i geliştirme ortamında erişilebilir değildir; doğrulama sentetik fixture ve notebook yürütmesiyle yapılır. [Yöntem ve çıktıların ayrıntıları](docs/wisard_exploration.md) · [Yeni doğrulama kaydı](docs/validation_wisard_one_pass.md).
 
-## Bağımlılıklar
+</details>
 
-| Doğrudan bağımlılık | Kullanım |
-| --- | --- |
-| Pillow | Görüntü çözünürlüğü, piksel yükleme ve bütünlük kontrolü |
-| Matplotlib | Sınıf/çözünürlük dağılımı ve kutulu örnekler |
-| nbformat | Notebook üretimi ve şema doğrulama |
-| nbclient | Hücreleri baştan sona çalıştırma |
-| ipykernel | Python notebook çekirdeği |
+<details>
+<summary><b>04 · İlk YOLO11s eğitimi</b></summary>
 
-Testler standart `unittest` kullanır; pytest gerekmez. Aralıklar requirements.txt içindedir; tam ortam kilidi değildir. Her keşif raporu kullanılan sürümleri kaydeder. Eğitim bağımlılıkları `requirements-training-colab.txt`, gerçek servis `requirements-inference.txt`, fake-model dahil bütün Python testleri `requirements-test.txt` içindedir.
-
-## Doğrulama ve sınırlar
-
-Gerçekten çalıştırılan kontroller ve sonuçları [docs/validation.md](docs/validation.md) içinde kayıtlıdır. Sentetik testler gerçek HIT-UAV doğrulaması değildir.
-
-**Tarihsel Faz 1 kaydı (güncel durum değildir):** İlk Faz 1 tesliminde Zenodo ve WiSARD proje sitesine bu Cloud ortamından erişim politikayla engellendi. Bu nedenle Zenodo v1.2.1 kayıt ID'si/lisansı/checksum'ları ve WiSARD dağıtım sürümü/örnek bağlantısı henüz doğrulanamadı. Görüntü sayıları, çözünürlükler, DontCare ayrıntıları, gerçek etiket şeması ve split üyelikleri yerel veri üzerinde henüz ölçülmedi. Genel COCO/VOC adaptörlerinin gerçek dağıtımla uyumu da doğrulanmayı bekliyor.
-
-**İlk Faz 1 teslimindeki sonraki adım (tarihsel):** Notebook 02 ile mevcut Drive arşivindeki sayımları yeniden üretmek ve kalıcı kalite raporlarını incelemek; lisans/sızıntı incelemesini ayrıca tamamlamak. Eğitimden önce DontCare ve sızıntı/değerlendirme protokolü için kullanıcı onayı alınacaktır.
-
-## İlk YOLO11s eğitimi (Notebook 04)
+<br>
 
 [Notebook 04’ü Colab’da açın](https://colab.research.google.com/github/hilalaltunayy/therma-search-ai/blob/main/notebooks/04_hit_uav_yolo_training.ipynb), **GPU** çalışma zamanı seçip **Tümünü çalıştır** deyin. İlk Drive bağlantı izni gerekebilir. Mevcut `ThermaSearchAI/datasets/hit_uav_v1.2.1.zip` otomatik okunur; veri doğrulanır, Person-only YOLO kopyası hazırlanır, 40 epoch/patience 10 ile YOLO11s eğitilir ve validation ile seçilen `best.pt` ayrı test edilir. GPU yoksa CPU eğitimi başlamaz. Gereken pretrained ağırlık Colab’da indirilir; model/veri sonuçları bu geliştirme tesliminde üretilmiş değildir.
 
@@ -181,7 +318,12 @@ Güvenli başlangıç politikası: sıfır **ham** anotasyonlu ve DontCare içer
 
 [Çalıştırma, veri politikası ve bilimsel kapsam](docs/yolo11s_baseline.md) · [FastAPI/Next.js ortak inference sözleşmesi](docs/inference_api_contract.md) · [Doğrulama kaydı](docs/validation_yolo11s_baseline.md). Eğitim bağımlılığı ayrı `requirements-training-colab.txt` içindedir.
 
-## Phase 05 · WiSARD IR zero-shot dış değerlendirme
+</details>
+
+<details>
+<summary><b>05 · WiSARD IR zero-shot dış değerlendirme</b></summary>
+
+<br>
 
 [Notebook 05’i Colab’da açın](https://colab.research.google.com/github/hilalaltunayy/therma-search-ai/blob/main/notebooks/05_wisard_external_evaluation.ipynb), tercihen GPU seçip **Çalışma zamanı → Tümünü çalıştır** deyin. İlk Drive izni gerekebilir. Notebook, `run_yolo11s_20261120T151540Z_78fb2af9/best.pt` ve mevcut WiSARD örnek ZIP’ini otomatik kullanır; model/veri indirmez, yeniden eğitim yapmaz.
 
@@ -191,11 +333,67 @@ Model/ZIP SHA256, sürümler, cihaz, yapılandırma, per-image CSV/JSONL, 200 DP
 
 [Protokol ve çalıştırma ayrıntıları](docs/wisard_external_evaluation.md) · [Gerçekte çalıştırılan doğrulamalar](docs/validation_wisard_external.md). Önceki notebook’lar, model run’ları, raporlar ve frontend korunur.
 
-## Faz 06 · Kaynak validation hata analizi ve kontrollü deney planı
+</details>
+
+<details>
+<summary><b>06 · Kaynak validation hata analizi ve kontrollü deney planı</b></summary>
+
+<br>
 
 [Notebook 06’yı Colab’da açın](https://colab.research.google.com/github/hilalaltunayy/therma-search-ai/blob/main/notebooks/06_hit_uav_error_analysis.ipynb), tercihen GPU seçip **Tümünü çalıştır** deyin. Mevcut HIT-UAV checkpoint’i yalnızca özgün filtered validation üzerinde incelenir; eğitim, test inference veya WiSARD model seçimi yapılmaz. Önceki DontCare/sıfır-ham-anotasyon politikası korunur. WiSARD ZIP’i varsa yalnızca GT/piksel betimlemesi yapılır.
 
 Yeni hata kategorileri, küçük nesne recall’u, confidence/kontrast/boyut dağılımları, native/fixed yöntem denetimi ve raporlar `ThermaSearchAI/reports/phase06_error_analysis/run_phase06_.../` altına kaydedilir. [Çalıştırma ve yöntem](docs/phase06_error_analysis.md) · [Ek paket incelemesi](docs/phase06_evidence_review.md) · [Çalıştırılmamış Faz 07 deney matrisi](docs/phase07_experiment_matrix.md). WiSARD artık görülmüş tanılama verisidir; final genelleme için yeni bağımsız dış veri gerekir.
 
+</details>
+
+<details>
+<summary><b>07 · Kontrollü eğitim hazırlığı</b></summary>
+
+<br>
 
 Faz 07 kontrollü eğitim hazırlığı: [Notebook 07](notebooks/07_hit_uav_controlled_training.ipynb) ve [gerçek baseline ayarları/Colab talimatları](docs/phase07_controlled_training.md). Varsayılan Tümünü çalıştır hazırlık + GPU bellek preflight yapar; eğitim kapısı kapalıdır.
+
+</details>
+
+## 📦 Bağımlılıklar
+
+<div align="center">
+
+![Pillow](https://img.shields.io/badge/Pillow-g%C3%B6r%C3%BCnt%C3%BC-A8D9FA?style=flat-square&labelColor=16243A) ![Matplotlib](https://img.shields.io/badge/Matplotlib-grafik-C9B5F7?style=flat-square&labelColor=16243A) ![nbformat](https://img.shields.io/badge/nbformat-notebook-F6D58E?style=flat-square&labelColor=16243A) ![nbclient](https://img.shields.io/badge/nbclient-y%C3%BCr%C3%BCtme-A8D9FA?style=flat-square&labelColor=16243A) ![ipykernel](https://img.shields.io/badge/ipykernel-%C3%A7ekirdek-C9B5F7?style=flat-square&labelColor=16243A)
+
+</div>
+
+| Doğrudan bağımlılık | Kullanım |
+| --- | --- |
+| Pillow | Görüntü çözünürlüğü, piksel yükleme ve bütünlük kontrolü |
+| Matplotlib | Sınıf/çözünürlük dağılımı ve kutulu örnekler |
+| nbformat | Notebook üretimi ve şema doğrulama |
+| nbclient | Hücreleri baştan sona çalıştırma |
+| ipykernel | Python notebook çekirdeği |
+
+Testler standart `unittest` kullanır; pytest gerekmez. Aralıklar requirements.txt içindedir; tam ortam kilidi değildir. Her keşif raporu kullanılan sürümleri kaydeder. Eğitim bağımlılıkları `requirements-training-colab.txt`, servis `requirements-inference.txt`, fake-model dahil bütün Python testleri `requirements-test.txt` içindedir; API bağımlılıkları ayrı `requirements-api.txt` dosyasındadır.
+
+## ✅ Doğrulama ve sınırlar
+
+Gerçekten çalıştırılan kontroller ve sonuçları [docs/validation.md](docs/validation.md) içinde kayıtlıdır. Sentetik testler gerçek HIT-UAV doğrulaması değildir.
+
+<details>
+<summary><b>Faz 1 teslimine ait sınırlar ve sonraki adım</b></summary>
+
+<br>
+
+İlk Faz 1 tesliminde Zenodo ve WiSARD proje sitesine bu Cloud ortamından erişim politikayla engellendi. Bu nedenle Zenodo v1.2.1 kayıt ID'si/lisansı/checksum'ları ve WiSARD dağıtım sürümü/örnek bağlantısı henüz doğrulanamadı. Görüntü sayıları, çözünürlükler, DontCare ayrıntıları, gerçek etiket şeması ve split üyelikleri yerel veri üzerinde henüz ölçülmedi. Genel COCO/VOC adaptörlerinin gerçek dağıtımla uyumu da doğrulanmayı bekliyor.
+
+**Bir sonraki adım:** Notebook 02 ile mevcut Drive arşivindeki sayımları yeniden üretmek ve kalıcı kalite raporlarını incelemek; lisans/sızıntı incelemesini ayrıca tamamlamak. Eğitimden önce DontCare ve sızıntı/değerlendirme protokolü için kullanıcı onayı alınacaktır.
+
+</details>
+
+## 🤖 Codex ve Claude Code
+
+[AGENTS.md](AGENTS.md) ortak kuralların tek ana kaynağıdır. Codex bu dosyayı proje talimatı olarak kullanır. [CLAUDE.md](CLAUDE.md) ilk satırdaki `@AGENTS.md` ile aynı kuralları Claude Code'a aktarır; ardından yalnızca Claude Code'a özgü kısa kullanım notları bulunur. Ortak kuralları değiştirirken AGENTS.md güncellenir; iki dosyada kopya kurallar tutulmaz. Claude API, MCP, hook veya otomasyon kurulmadı.
+
+<br>
+
+<img src="assets/readme/footer.svg" width="100%" alt="">
+
+<div align="center"><sub><a href="#">↑ Başa dön</a> · <a href="README.en.md">English</a></sub></div>

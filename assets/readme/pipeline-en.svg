@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="330" viewBox="0 0 1280 330" role="img" aria-label="How Therma Search AI works: thermal UAV imagery, deep learning detection, search and rescue prioritization">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#060B17"/><stop offset="1" stop-color="#0C1630"/></linearGradient>
+<radialGradient id="gv" cx="0.9" cy="0" r="0.7"><stop offset="0" stop-color="#7C5CD6" stop-opacity="0.28"/><stop offset="1" stop-color="#7C5CD6" stop-opacity="0"/></radialGradient>
+<radialGradient id="gc" cx="0" cy="1" r="0.6"><stop offset="0" stop-color="#0891B2" stop-opacity="0.22"/><stop offset="1" stop-color="#0891B2" stop-opacity="0"/></radialGradient>
+<linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.085"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0.02"/></linearGradient>
+<linearGradient id="thermal" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1E3A8A"/><stop offset="0.35" stop-color="#22D3EE"/><stop offset="0.65" stop-color="#C9B5F7"/><stop offset="1" stop-color="#F6D58E"/></linearGradient>
+<pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#A8D9FA" fill-opacity="0.06"/></pattern>
+<filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
+<linearGradient id="st-cyan" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22D3EE" stop-opacity="0.75"/><stop offset="0.5" stop-color="#22D3EE" stop-opacity="0.12"/><stop offset="1" stop-color="#22D3EE" stop-opacity="0.45"/></linearGradient>
+<linearGradient id="st-sky" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A8D9FA" stop-opacity="0.75"/><stop offset="0.5" stop-color="#A8D9FA" stop-opacity="0.12"/><stop offset="1" stop-color="#A8D9FA" stop-opacity="0.45"/></linearGradient>
+<linearGradient id="st-violet" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C9B5F7" stop-opacity="0.75"/><stop offset="0.5" stop-color="#C9B5F7" stop-opacity="0.12"/><stop offset="1" stop-color="#C9B5F7" stop-opacity="0.45"/></linearGradient>
+<linearGradient id="st-amber" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6D58E" stop-opacity="0.75"/><stop offset="0.5" stop-color="#F6D58E" stop-opacity="0.12"/><stop offset="1" stop-color="#F6D58E" stop-opacity="0.45"/></linearGradient>
+<linearGradient id="st-mint" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9EE6C9" stop-opacity="0.75"/><stop offset="0.5" stop-color="#9EE6C9" stop-opacity="0.12"/><stop offset="1" stop-color="#9EE6C9" stop-opacity="0.45"/></linearGradient>
+</defs>
+<clipPath id="clip"><rect width="1280" height="330" rx="24"/></clipPath>
+<g clip-path="url(#clip)">
+<rect width="1280" height="330" fill="url(#bg)"/><rect width="1280" height="330" fill="url(#gv)"/>
+<rect width="1280" height="330" fill="url(#gc)"/><rect width="1280" height="330" fill="url(#dots)"/>
+<text x="48" y="52" font-family="'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace" font-size="13" font-weight="600" fill="#22D3EE" text-anchor="start" letter-spacing="4">HOW IT WORKS</text>
+<rect x="68" y="94" width="320" height="190" rx="18" fill="#22D3EE" fill-opacity="0.06" filter="url(#blur)"/>
+<rect x="48" y="84" width="360" height="210" rx="18" fill="#0B1426" fill-opacity="0.55"/>
+<rect x="48" y="84" width="360" height="210" rx="18" fill="url(#glass)" stroke="url(#st-cyan)" stroke-width="1.3"/>
+<line x1="66" y1="85" x2="390" y2="85" stroke="#FFFFFF" stroke-opacity="0.18"/>
+<rect x="74" y="112" width="56" height="42" rx="8" fill="url(#thermal)" opacity="0.85"/>
+<rect x="74" y="112" width="56" height="42" rx="8" fill="none" stroke="#A8D9FA" stroke-opacity="0.6"/>
+<circle cx="110" cy="130" r="5" fill="#FFF4D6"/><rect x="106" y="135" width="8" height="12" rx="3" fill="#FFF4D6"/>
+<rect x="74" y="112" width="56" height="3" fill="#FFFFFF" fill-opacity="0.7"><animate attributeName="y" values="112;151;112" dur="2.6s" repeatCount="indefinite"/></rect>
+<text x="382" y="134" font-family="'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace" font-size="34" font-weight="700" fill="#22D3EE" text-anchor="end" fill-opacity="0.35">01</text>
+<text x="74" y="196" font-family="'Segoe UI', Inter, 'Helvetica Neue', Arial, sans-serif" font-size="21" font-weight="700" fill="#E6F1FA" text-anchor="start" >Thermal UAV imagery</text>
+<text x="74" y="226" font-family="'Segoe UI', Inter, 'Helvetica Neue', Arial, sans-serif" font-size="14.5" font-weight="400" fill="#8FA6BF" text-anchor="start" >HIT-UAV and WiSARD IR frames;</text>
+<text x="74" y="247" font-family="'Segoe UI', Inter, 'Helvetica Neue', Arial, sans-serif" font-size="14.5" font-weight="400" fill="#8FA6BF" text-anchor="start" >data audit and leakage review</text>
+<rect x="74.0" y="260" width="63.0" height="23" rx="11.5" fill="#22D3EE" fill-opacity="0.08" stroke="#22D3EE" stroke-opacity="0.35"/>
+<text x="105.5" y="274" font-family="'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace" font-size="11" font-weight="500" fill="#22D3EE" text-anchor="middle" >WORKING</text>
+<rect x="480" y="94" width="320" height="190" rx="18" fill="#C9B5F7" fill-opacity="0.06" filter="url(#blur)"/>
+<rect x="460" y="84" width="360" height="210" rx="18" fill="#0B1426" fill-opacity="0.55"/>
+<rect x="460" y="84" width="360" height="210" rx="18" fill="url(#glass)" stroke="url(#st-violet)" stroke-width="1.3"/>
+<line x1="478" y1="85" x2="802" y2="85" stroke="#FFFFFF" stroke-opacity="0.18"/>
+<line x1="490" y1="120" x2="514" y2="114" stroke="#C9B5F7" stroke-opacity="0.45"/>
+<line x1="490" y1="120" x2="514" y2="133" stroke="#C9B5F7" stroke-opacity="0.45"/>
+<line x1="490" y1="120" x2="514" y2="152" stroke="#C9B5F7" stroke-opacity="0.45"/>
+<line x1="490" y1="146" x2="514" y2="114" stroke="#C9B5F7" stroke-opacity="0.45"/>
+<line x1="490" y1="146" x2="514" y2="133" stroke="#C9B5F7" stroke-opacity="0.45"/>
+<line x1="490" y1="146" x2="514" y2="152" stroke="#C9B5F7" stroke-opacity="0.45"/>
+<line x1="514" y1="114" x2="538" y2="133" stroke="#C9B5F7" stroke-opacity="0.45"/>
+<line x1="514" y1="133" x2="538" y2="133" stroke="#C9B5F7" stroke-opacity="0.45"/>
+<line x1="514" y1="152" x2="538" y2="133" stroke="#C9B5F7" stroke-opacity="0.45"/>
+<circle cx="490" cy="120" r="4.5" fill="#0B1426" stroke="#C9B5F7" stroke-width="1.5"/>
+<circle cx="490" cy="120" r="2" fill="#C9B5F7"><animate attributeName="opacity" values="0.2;1;0.2" dur="1.8s" begin="0.0s" repeatCount="indefinite"/></circle>
+<circle cx="490" cy="146" r="4.5" fill="#0B1426" stroke="#C9B5F7" stroke-width="1.5"/>
+<circle cx="490" cy="146" r="2" fill="#C9B5F7"><animate attributeName="opacity" values="0.2;1;0.2" dur="1.8s" begin="0.0s" repeatCount="indefinite"/></circle>
+<circle cx="514" cy="114" r="4.5" fill="#0B1426" stroke="#C9B5F7" stroke-width="1.5"/>
+<circle cx="514" cy="114" r="2" fill="#C9B5F7"><animate attributeName="opacity" values="0.2;1;0.2" dur="1.8s" begin="0.3s" repeatCount="indefinite"/></circle>
+<circle cx="514" cy="133" r="4.5" fill="#0B1426" stroke="#C9B5F7" stroke-width="1.5"/>
+<circle cx="514" cy="133" r="2" fill="#C9B5F7"><animate attributeName="opacity" values="0.2;1;0.2" dur="1.8s" begin="0.3s" repeatCount="indefinite"/></circle>
+<circle cx="514" cy="152" r="4.5" fill="#0B1426" stroke="#C9B5F7" stroke-width="1.5"/>
+<circle cx="514" cy="152" r="2" fill="#C9B5F7"><animate attributeName="opacity" values="0.2;1;0.2" dur="1.8s" begin="0.3s" repeatCount="indefinite"/></circle>
+<circle cx="538" cy="133" r="4.5" fill="#0B1426" stroke="#C9B5F7" stroke-width="1.5"/>
+<circle cx="538" cy="133" r="2" fill="#C9B5F7"><animate attributeName="opacity" values="0.2;1;0.2" dur="1.8s" begin="0.6s" repeatCount="indefinite"/></circle>
+<text x="794" y="134" font-family="'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace" font-size="34" font-weight="700" fill="#C9B5F7" text-anchor="end" fill-opacity="0.35">02</text>
+<text x="486" y="196" font-family="'Segoe UI', Inter, 'Helvetica Neue', Arial, sans-serif" font-size="21" font-weight="700" fill="#E6F1FA" text-anchor="start" >Deep learning detection</text>
+<text x="486" y="226" font-family="'Segoe UI', Inter, 'Helvetica Neue', Arial, sans-serif" font-size="14.5" font-weight="400" fill="#8FA6BF" text-anchor="start" >Person detection with YOLO11s;</text>
+<text x="486" y="247" font-family="'Segoe UI', Inter, 'Helvetica Neue', Arial, sans-serif" font-size="14.5" font-weight="400" fill="#8FA6BF" text-anchor="start" >RF-DETR Small comparison planned</text>
+<rect x="486.0" y="260" width="69.7" height="23" rx="11.5" fill="#C9B5F7" fill-opacity="0.08" stroke="#C9B5F7" stroke-opacity="0.35"/>
+<text x="520.8" y="274" font-family="'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace" font-size="11" font-weight="500" fill="#C9B5F7" text-anchor="middle" >BASELINE</text>
+<rect x="892" y="94" width="320" height="190" rx="18" fill="#F6D58E" fill-opacity="0.06" filter="url(#blur)"/>
+<rect x="872" y="84" width="360" height="210" rx="18" fill="#0B1426" fill-opacity="0.55"/>
+<rect x="872" y="84" width="360" height="210" rx="18" fill="url(#glass)" stroke="url(#st-amber)" stroke-width="1.3"/>
+<line x1="890" y1="85" x2="1214" y2="85" stroke="#FFFFFF" stroke-opacity="0.18"/>
+<circle cx="924" cy="133" r="21" fill="none" stroke="#F6D58E" stroke-opacity="0.6"/>
+<circle cx="924" cy="133" r="11" fill="none" stroke="#F6D58E" stroke-opacity="0.3"/>
+<g><animateTransform attributeName="transform" type="rotate" from="0 924 133" to="360 924 133" dur="3s" repeatCount="indefinite"/><path d="M924,133 L945,133 A21,21 0 0 0 938.8,118.2 Z" fill="#F6D58E" fill-opacity="0.35"/></g>
+<circle cx="933" cy="141" r="3" fill="#F6D58E"><animate attributeName="opacity" values="1;0.2;1" dur="1.5s" repeatCount="indefinite"/></circle>
+<text x="1206" y="134" font-family="'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace" font-size="34" font-weight="700" fill="#F6D58E" text-anchor="end" fill-opacity="0.35">03</text>
+<text x="898" y="196" font-family="'Segoe UI', Inter, 'Helvetica Neue', Arial, sans-serif" font-size="21" font-weight="700" fill="#E6F1FA" text-anchor="start" >Search &amp; rescue priority</text>
+<text x="898" y="226" font-family="'Segoe UI', Inter, 'Helvetica Neue', Arial, sans-serif" font-size="14.5" font-weight="400" fill="#8FA6BF" text-anchor="start" >Long-term: mapping, prioritization</text>
+<text x="898" y="247" font-family="'Segoe UI', Inter, 'Helvetica Neue', Arial, sans-serif" font-size="14.5" font-weight="400" fill="#8FA6BF" text-anchor="start" >and accessible route suggestions</text>
+<rect x="898.0" y="260" width="63.0" height="23" rx="11.5" fill="#F6D58E" fill-opacity="0.08" stroke="#F6D58E" stroke-opacity="0.35"/>
+<text x="929.5" y="274" font-family="'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace" font-size="11" font-weight="500" fill="#F6D58E" text-anchor="middle" >PLANNED</text>
+<line x1="414" y1="189.0" x2="454" y2="189.0" stroke="#A8D9FA" stroke-opacity="0.3" stroke-dasharray="3 5"><animate attributeName="stroke-dashoffset" values="16;0" dur="1s" repeatCount="indefinite"/></line>
+<circle r="3.5" fill="#C9B5F7"><animateMotion dur="1.6s" begin="0.0s" repeatCount="indefinite" path="M414,189.0 L454,189.0"/><animate attributeName="opacity" values="0;1;0" dur="1.6s" begin="0.0s" repeatCount="indefinite"/></circle>
+<circle r="3.5" fill="#C9B5F7"><animateMotion dur="1.6s" begin="0.8s" repeatCount="indefinite" path="M414,189.0 L454,189.0"/><animate attributeName="opacity" values="0;1;0" dur="1.6s" begin="0.8s" repeatCount="indefinite"/></circle>
+<line x1="826" y1="189.0" x2="866" y2="189.0" stroke="#A8D9FA" stroke-opacity="0.3" stroke-dasharray="3 5"><animate attributeName="stroke-dashoffset" values="16;0" dur="1s" repeatCount="indefinite"/></line>
+<circle r="3.5" fill="#F6D58E"><animateMotion dur="1.6s" begin="0.0s" repeatCount="indefinite" path="M826,189.0 L866,189.0"/><animate attributeName="opacity" values="0;1;0" dur="1.6s" begin="0.0s" repeatCount="indefinite"/></circle>
+<circle r="3.5" fill="#F6D58E"><animateMotion dur="1.6s" begin="0.8s" repeatCount="indefinite" path="M826,189.0 L866,189.0"/><animate attributeName="opacity" values="0;1;0" dur="1.6s" begin="0.8s" repeatCount="indefinite"/></circle>
+</g>
+<rect x="0.75" y="0.75" width="1278.5" height="328.5" rx="24" fill="none" stroke="#A8D9FA" stroke-opacity="0.16" stroke-width="1.5"/>
+</svg>

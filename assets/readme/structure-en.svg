@@ -1,0 +1,178 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="820" viewBox="0 0 1280 820" role="img" aria-label="Therma Search AI repository structure diagram">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#060B17"/><stop offset="1" stop-color="#0C1630"/></linearGradient>
+<radialGradient id="gv" cx="0.9" cy="0" r="0.7"><stop offset="0" stop-color="#7C5CD6" stop-opacity="0.28"/><stop offset="1" stop-color="#7C5CD6" stop-opacity="0"/></radialGradient>
+<radialGradient id="gc" cx="0" cy="1" r="0.6"><stop offset="0" stop-color="#0891B2" stop-opacity="0.22"/><stop offset="1" stop-color="#0891B2" stop-opacity="0"/></radialGradient>
+<linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.085"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0.02"/></linearGradient>
+<linearGradient id="thermal" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1E3A8A"/><stop offset="0.35" stop-color="#22D3EE"/><stop offset="0.65" stop-color="#C9B5F7"/><stop offset="1" stop-color="#F6D58E"/></linearGradient>
+<pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#A8D9FA" fill-opacity="0.06"/></pattern>
+<filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
+<linearGradient id="st-cyan" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22D3EE" stop-opacity="0.75"/><stop offset="0.5" stop-color="#22D3EE" stop-opacity="0.12"/><stop offset="1" stop-color="#22D3EE" stop-opacity="0.45"/></linearGradient>
+<linearGradient id="st-sky" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A8D9FA" stop-opacity="0.75"/><stop offset="0.5" stop-color="#A8D9FA" stop-opacity="0.12"/><stop offset="1" stop-color="#A8D9FA" stop-opacity="0.45"/></linearGradient>
+<linearGradient id="st-violet" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C9B5F7" stop-opacity="0.75"/><stop offset="0.5" stop-color="#C9B5F7" stop-opacity="0.12"/><stop offset="1" stop-color="#C9B5F7" stop-opacity="0.45"/></linearGradient>
+<linearGradient id="st-amber" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6D58E" stop-opacity="0.75"/><stop offset="0.5" stop-color="#F6D58E" stop-opacity="0.12"/><stop offset="1" stop-color="#F6D58E" stop-opacity="0.45"/></linearGradient>
+<linearGradient id="st-mint" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9EE6C9" stop-opacity="0.75"/><stop offset="0.5" stop-color="#9EE6C9" stop-opacity="0.12"/><stop offset="1" stop-color="#9EE6C9" stop-opacity="0.45"/></linearGradient>
+</defs>
+<clipPath id="clip"><rect width="1280" height="820" rx="24"/></clipPath>
+<g clip-path="url(#clip)">
+<rect width="1280" height="820" fill="url(#bg)"/><rect width="1280" height="820" fill="url(#gv)"/>
+<rect width="1280" height="820" fill="url(#gc)"/><rect width="1280" height="820" fill="url(#dots)"/>
+<text x="48" y="52" font-family="'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace" font-size="13" font-weight="600" fill="#22D3EE" text-anchor="start" letter-spacing="4">REPOSITORY STRUCTURE</text>
+<rect x="490.0" y="76" width="300" height="54" rx="14" fill="#0B1426" fill-opacity="0.55"/>
+<rect x="490.0" y="76" width="300" height="54" rx="14" fill="url(#glass)" stroke="url(#st-sky)" stroke-width="1.3"/>
+<line x1="504.0" y1="77" x2="776.0" y2="77" stroke="#FFFFFF" stroke-opacity="0.18"/>
+<circle cx="516.0" cy="103" r="6" fill="#22D3EE"><animate attributeName="opacity" values="1;0.3;1" dur="1.6s" repeatCount="indefinite"/></circle>
+<text x="534.0" y="109" font-family="'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace" font-size="18" font-weight="700" fill="#E6F1FA" text-anchor="start" >therma-search-ai/</text>
+<line x1="640.0" y1="130" x2="640.0" y2="170" stroke="#A8D9FA" stroke-opacity="0.4" stroke-width="1.5"/>
+<line x1="66" y1="170" x2="890" y2="170" stroke="#A8D9FA" stroke-opacity="0.4" stroke-width="1.5"/>
+<line x1="66" y1="170" x2="66" y2="204" stroke="#A8D9FA" stroke-opacity="0.4" stroke-width="1.5"/>
+<text x="82" y="206" font-family="'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace" font-size="12" font-weight="600" fill="#22D3EE" text-anchor="start" letter-spacing="3">PYTHON CORE</text>
+<line x1="66" y1="212" x2="66" y2="705.0" stroke="#22D3EE" stroke-opacity="0.45" stroke-width="1.5"/>
+<circle r="3.5" fill="#22D3EE"><animateMotion dur="3s" begin="0.0s" repeatCount="indefinite" path="M640.0,130 L640.0,170 L66,170 L66,705.0"/><animate attributeName="opacity" values="0;1;1;0" dur="3s" begin="0.0s" repeatCount="indefinite"/></circle>
+<path d="M66,309.0 Q66,321.0 78,321.0 L88,321.0" fill="none" stroke="#22D3EE" stroke-opacity="0.45" stroke-width="1.5"/>
+<rect x="88" y="236" width="320" height="170" rx="16" fill="#0B1426" fill-opacity="0.55"/>
+<rect x="88" y="236" width="320" height="170" rx="16" fill="url(#glass)" stroke="url(#st-cyan)" stroke-width="1.3"/>
+<line x1="104" y1="237" x2="392" y2="237" stroke="#FFFFFF" stroke-opacity="0.18"/>
+<text x="108" y="268" font-family="'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace" font-size="17" font-weight="700" fill="#22D3EE" text-anchor="start" >src/data/</text>
+<text x="108" y="291" font-family="'Segoe UI', Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#8FA6BF" text-anchor="start" >Dataset readers, audit and leakage reports</text>
+<rect x="108.0" y="308" width="63.0" height="23" rx="11.5" fill="#22D3EE" fill-opacity="0.08" stroke="#22D3EE" stroke-opacity="0.35"/>
+<text x="139.5" y="322" font-family="'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace" font-size="11" font-weight="500" fill="#22D3EE" text-anchor="middle" >hit_uav</text>
+<rect x="178.0" y="308" width="56.3" height="23" rx="11.5" fill="#22D3EE" fill-opacity="0.08" stroke="#22D3EE" stroke-opacity="0.35"/>
+<text x="206.1" y="322" font-family="'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace" font-size="11" font-weight="500" fill="#22D3EE" text-anchor="middle" >wisard</text>
+<rect x="241.2" y="308" width="63.0" height="23" rx="11.5" fill="#22D3EE" fill-opacity="0.08" stroke="#22D3EE" stroke-opacity="0.35"/>
+<text x="272.7" y="322" font-family="'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace" font-size="11" font-weight="500" fill="#22D3EE" text-anchor="middle" >leakage</text>
+<rect x="311.2" y="308" width="49.5" height="23" rx="11.5" fill="#22D3EE" fill-opacity="0.08" stroke="#22D3EE" stroke-opacity="0.35"/>
+<text x="336.0" y="322" font-family="'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace" font-size="11" font-weight="500" fill="#22D3EE" text-anchor="middle" >audit</text>
+<rect x="108.0" y="338" width="89.8" height="23" rx="11.5" fill="#22D3EE" fill-opacity="0.08" stroke="#22D3EE" stroke-opacity="0.35"/>
+<text x="152.9" y="352" font-family="'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace" font-size="11" font-weight="500" fill="#22D3EE" text-anchor="middle" >annotations</text>
+<rect x="204.8" y="338" width="76.4" height="23" rx="11.5" fill="#22D3EE" fill-opacity="0.08" stroke="#22D3EE" stroke-opacity="0.35"/>
+<text x="243.0" y="352" font-family="'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace" font-size="11" font-weight="500" fill="#22D3EE" text-anchor="middle" >inventory</text>
+<rect x="288.2" y="338" width="89.8" height="23" rx="11.5" fill="#22D3EE" fill-opacity="0.08" stroke="#22D3EE" stroke-opacity="0.35"/>
+<text x="333.1" y="352" font-family="'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace" font-size="11" font-weight="500" fill="#22D3EE" text-anchor="middle" >exploration</text>
+<rect x="108.0" y="368" width="69.7" height="23" rx="11.5" fill="#22D3EE" fill-opacity="0.08" stroke="#22D3EE" stroke-opacity="0.35"/>
+<text x="142.8" y="382" font-family="'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace" font-size="11" font-weight="500" fill="#22D3EE" text-anchor="middle" >download</text>
+<path d="M66,501.0 Q66,513.0 78,513.0 L88,513.0" fill="none" stroke="#22D3EE" stroke-opacity="0.45" stroke-width="1.5"/>
+<rect x="88" y="428" width="320" height="170" rx="16" fill="#0B1426" fill-opacity="0.55"/>
+<rect x="88" y="428" width="320" height="170" rx="16" fill="url(#glass)" stroke="url(#st-cyan)" stroke-width="1.3"/>
+<line x1="104" y1="429" x2="392" y2="429" stroke="#FFFFFF" stroke-opacity="0.18"/>
+<text x="108" y="460" font-family="'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace" font-size="17" font-weight="700" fill="#22D3EE" text-anchor="start" >src/training/</text>
+<text x="108" y="483" font-family="'Segoe UI', Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#8FA6BF" text-anchor="start" >YOLO11s training and Phase 07 plan</text>
+<rect x="108.0" y="500" width="69.7" height="23" rx="11.5" fill="#22D3EE" fill-opacity="0.08" stroke="#22D3EE" stroke-opacity="0.35"/>
+<text x="142.8" y="514" font-family="'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace" font-size="11" font-weight="500" fill="#22D3EE" text-anchor="middle" >baseline</text>
+<rect x="184.7" y="500" width="96.5" height="23" rx="11.5" fill="#22D3EE" fill-opacity="0.08" stroke="#22D3EE" stroke-opacity="0.35"/>
+<text x="232.9" y="514" font-family="'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace" font-size="11" font-weight="500" fill="#22D3EE" text-anchor="middle" >hit_uav_yolo</text>
+<rect x="288.2" y="500" width="96.5" height="23" rx="11.5" fill="#22D3EE" fill-opacity="0.08" stroke="#22D3EE" stroke-opacity="0.35"/>
+<text x="336.5" y="514" font-family="'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace" font-size="11" font-weight="500" fill="#22D3EE" text-anchor="middle" >phase07_plan</text>
+<rect x="108.0" y="530" width="116.6" height="23" rx="11.5" fill="#22D3EE" fill-opacity="0.08" stroke="#22D3EE" stroke-opacity="0.35"/>
+<text x="166.3" y="544" font-family="'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace" font-size="11" font-weight="500" fill="#22D3EE" text-anchor="middle" >phase07_runtime</text>
+<path d="M66,693.0 Q66,705.0 78,705.0 L88,705.0" fill="none" stroke="#22D3EE" stroke-opacity="0.45" stroke-width="1.5"/>
+<rect x="88" y="620" width="320" height="170" rx="16" fill="#0B1426" fill-opacity="0.55"/>
+<rect x="88" y="620" width="320" height="170" rx="16" fill="url(#glass)" stroke="url(#st-cyan)" stroke-width="1.3"/>
+<line x1="104" y1="621" x2="392" y2="621" stroke="#FFFFFF" stroke-opacity="0.18"/>
+<text x="108" y="652" font-family="'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace" font-size="17" font-weight="700" fill="#22D3EE" text-anchor="start" >src/evaluation/</text>
+<text x="108" y="675" font-family="'Segoe UI', Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#8FA6BF" text-anchor="start" >Inference, metrics and error analysis</text>
+<rect x="108.0" y="692" width="76.4" height="23" rx="11.5" fill="#22D3EE" fill-opacity="0.08" stroke="#22D3EE" stroke-opacity="0.35"/>
+<text x="146.2" y="706" font-family="'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace" font-size="11" font-weight="500" fill="#22D3EE" text-anchor="middle" >inference</text>
+<rect x="191.4" y="692" width="123.4" height="23" rx="11.5" fill="#22D3EE" fill-opacity="0.08" stroke="#22D3EE" stroke-opacity="0.35"/>
+<text x="253.1" y="706" font-family="'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace" font-size="11" font-weight="500" fill="#22D3EE" text-anchor="middle" >person_detection</text>
+<rect x="108.0" y="722" width="109.9" height="23" rx="11.5" fill="#22D3EE" fill-opacity="0.08" stroke="#22D3EE" stroke-opacity="0.35"/>
+<text x="163.0" y="736" font-family="'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace" font-size="11" font-weight="500" fill="#22D3EE" text-anchor="middle" >error_analysis</text>
+<rect x="224.9" y="722" width="63.0" height="23" rx="11.5" fill="#22D3EE" fill-opacity="0.08" stroke="#22D3EE" stroke-opacity="0.35"/>
+<text x="256.4" y="736" font-family="'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace" font-size="11" font-weight="500" fill="#22D3EE" text-anchor="middle" >phase06</text>
+<rect x="108.0" y="752" width="116.6" height="23" rx="11.5" fill="#22D3EE" fill-opacity="0.08" stroke="#22D3EE" stroke-opacity="0.35"/>
+<text x="166.3" y="766" font-family="'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace" font-size="11" font-weight="500" fill="#22D3EE" text-anchor="middle" >wisard_external</text>
+<line x1="478" y1="170" x2="478" y2="204" stroke="#A8D9FA" stroke-opacity="0.4" stroke-width="1.5"/>
+<text x="494" y="206" font-family="'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace" font-size="12" font-weight="600" fill="#F6D58E" text-anchor="start" letter-spacing="3">RESEARCH WORKFLOW</text>
+<line x1="478" y1="212" x2="478" y2="705.0" stroke="#F6D58E" stroke-opacity="0.45" stroke-width="1.5"/>
+<circle r="3.5" fill="#F6D58E"><animateMotion dur="3s" begin="0.5s" repeatCount="indefinite" path="M640.0,130 L640.0,170 L478,170 L478,705.0"/><animate attributeName="opacity" values="0;1;1;0" dur="3s" begin="0.5s" repeatCount="indefinite"/></circle>
+<path d="M478,309.0 Q478,321.0 490,321.0 L500,321.0" fill="none" stroke="#F6D58E" stroke-opacity="0.45" stroke-width="1.5"/>
+<rect x="500" y="236" width="320" height="170" rx="16" fill="#0B1426" fill-opacity="0.55"/>
+<rect x="500" y="236" width="320" height="170" rx="16" fill="url(#glass)" stroke="url(#st-amber)" stroke-width="1.3"/>
+<line x1="516" y1="237" x2="804" y2="237" stroke="#FFFFFF" stroke-opacity="0.18"/>
+<text x="520" y="268" font-family="'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace" font-size="17" font-weight="700" fill="#F6D58E" text-anchor="start" >notebooks/</text>
+<text x="520" y="291" font-family="'Segoe UI', Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#8FA6BF" text-anchor="start" >End-to-end phases that run in Colab</text>
+<rect x="520.0" y="308" width="29.4" height="23" rx="11.5" fill="#F6D58E" fill-opacity="0.08" stroke="#F6D58E" stroke-opacity="0.35"/>
+<text x="534.7" y="322" font-family="'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace" font-size="11" font-weight="500" fill="#F6D58E" text-anchor="middle" >01</text>
+<rect x="556.4" y="308" width="29.4" height="23" rx="11.5" fill="#F6D58E" fill-opacity="0.08" stroke="#F6D58E" stroke-opacity="0.35"/>
+<text x="571.1" y="322" font-family="'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace" font-size="11" font-weight="500" fill="#F6D58E" text-anchor="middle" >02</text>
+<rect x="592.8" y="308" width="29.4" height="23" rx="11.5" fill="#F6D58E" fill-opacity="0.08" stroke="#F6D58E" stroke-opacity="0.35"/>
+<text x="607.5" y="322" font-family="'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace" font-size="11" font-weight="500" fill="#F6D58E" text-anchor="middle" >03</text>
+<rect x="629.3" y="308" width="29.4" height="23" rx="11.5" fill="#F6D58E" fill-opacity="0.08" stroke="#F6D58E" stroke-opacity="0.35"/>
+<text x="644.0" y="322" font-family="'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace" font-size="11" font-weight="500" fill="#F6D58E" text-anchor="middle" >04</text>
+<rect x="665.7" y="308" width="29.4" height="23" rx="11.5" fill="#F6D58E" fill-opacity="0.08" stroke="#F6D58E" stroke-opacity="0.35"/>
+<text x="680.4" y="322" font-family="'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace" font-size="11" font-weight="500" fill="#F6D58E" text-anchor="middle" >05</text>
+<rect x="702.1" y="308" width="29.4" height="23" rx="11.5" fill="#F6D58E" fill-opacity="0.08" stroke="#F6D58E" stroke-opacity="0.35"/>
+<text x="716.8" y="322" font-family="'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace" font-size="11" font-weight="500" fill="#F6D58E" text-anchor="middle" >06</text>
+<rect x="738.5" y="308" width="29.4" height="23" rx="11.5" fill="#F6D58E" fill-opacity="0.08" stroke="#F6D58E" stroke-opacity="0.35"/>
+<text x="753.2" y="322" font-family="'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace" font-size="11" font-weight="500" fill="#F6D58E" text-anchor="middle" >07</text>
+<path d="M478,501.0 Q478,513.0 490,513.0 L500,513.0" fill="none" stroke="#F6D58E" stroke-opacity="0.45" stroke-width="1.5"/>
+<rect x="500" y="428" width="320" height="170" rx="16" fill="#0B1426" fill-opacity="0.55"/>
+<rect x="500" y="428" width="320" height="170" rx="16" fill="url(#glass)" stroke="url(#st-amber)" stroke-width="1.3"/>
+<line x1="516" y1="429" x2="804" y2="429" stroke="#FFFFFF" stroke-opacity="0.18"/>
+<text x="520" y="460" font-family="'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace" font-size="17" font-weight="700" fill="#F6D58E" text-anchor="start" >configs/</text>
+<text x="520" y="483" font-family="'Segoe UI', Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#8FA6BF" text-anchor="start" >Example data and experiment configs</text>
+<rect x="520.0" y="500" width="116.6" height="23" rx="11.5" fill="#F6D58E" fill-opacity="0.08" stroke="#F6D58E" stroke-opacity="0.35"/>
+<text x="578.3" y="514" font-family="'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace" font-size="11" font-weight="500" fill="#F6D58E" text-anchor="middle" >hit_uav.example</text>
+<rect x="643.6" y="500" width="109.9" height="23" rx="11.5" fill="#F6D58E" fill-opacity="0.08" stroke="#F6D58E" stroke-opacity="0.35"/>
+<text x="698.6" y="514" font-family="'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace" font-size="11" font-weight="500" fill="#F6D58E" text-anchor="middle" >phase07_matrix</text>
+<path d="M478,693.0 Q478,705.0 490,705.0 L500,705.0" fill="none" stroke="#F6D58E" stroke-opacity="0.45" stroke-width="1.5"/>
+<rect x="500" y="620" width="320" height="170" rx="16" fill="#0B1426" fill-opacity="0.55"/>
+<rect x="500" y="620" width="320" height="170" rx="16" fill="url(#glass)" stroke="url(#st-amber)" stroke-width="1.3"/>
+<line x1="516" y1="621" x2="804" y2="621" stroke="#FFFFFF" stroke-opacity="0.18"/>
+<text x="520" y="652" font-family="'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace" font-size="17" font-weight="700" fill="#F6D58E" text-anchor="start" >tests/</text>
+<text x="520" y="675" font-family="'Segoe UI', Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#8FA6BF" text-anchor="start" >unittest and notebook validators</text>
+<rect x="520.0" y="692" width="103.2" height="23" rx="11.5" fill="#F6D58E" fill-opacity="0.08" stroke="#F6D58E" stroke-opacity="0.35"/>
+<text x="571.6" y="706" font-family="'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace" font-size="11" font-weight="500" fill="#F6D58E" text-anchor="middle" >test_*.py × 9</text>
+<rect x="630.2" y="692" width="130.1" height="23" rx="11.5" fill="#F6D58E" fill-opacity="0.08" stroke="#F6D58E" stroke-opacity="0.35"/>
+<text x="695.3" y="706" font-family="'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace" font-size="11" font-weight="500" fill="#F6D58E" text-anchor="middle" >validate_*.py × 7</text>
+<line x1="890" y1="170" x2="890" y2="204" stroke="#A8D9FA" stroke-opacity="0.4" stroke-width="1.5"/>
+<text x="906" y="206" font-family="'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace" font-size="12" font-weight="600" fill="#C9B5F7" text-anchor="start" letter-spacing="3">PRODUCT &amp; DOCS</text>
+<line x1="890" y1="212" x2="890" y2="705.0" stroke="#C9B5F7" stroke-opacity="0.45" stroke-width="1.5"/>
+<circle r="3.5" fill="#C9B5F7"><animateMotion dur="3s" begin="1.0s" repeatCount="indefinite" path="M640.0,130 L640.0,170 L890,170 L890,705.0"/><animate attributeName="opacity" values="0;1;1;0" dur="3s" begin="1.0s" repeatCount="indefinite"/></circle>
+<path d="M890,309.0 Q890,321.0 902,321.0 L912,321.0" fill="none" stroke="#C9B5F7" stroke-opacity="0.45" stroke-width="1.5"/>
+<rect x="912" y="236" width="320" height="170" rx="16" fill="#0B1426" fill-opacity="0.55"/>
+<rect x="912" y="236" width="320" height="170" rx="16" fill="url(#glass)" stroke="url(#st-violet)" stroke-width="1.3"/>
+<line x1="928" y1="237" x2="1216" y2="237" stroke="#FFFFFF" stroke-opacity="0.18"/>
+<text x="932" y="268" font-family="'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace" font-size="17" font-weight="700" fill="#C9B5F7" text-anchor="start" >web/</text>
+<text x="932" y="291" font-family="'Segoe UI', Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#8FA6BF" text-anchor="start" >Next.js · React · TypeScript · Tailwind v4</text>
+<rect x="932.0" y="308" width="36.1" height="23" rx="11.5" fill="#C9B5F7" fill-opacity="0.08" stroke="#C9B5F7" stroke-opacity="0.35"/>
+<text x="950.1" y="322" font-family="'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace" font-size="11" font-weight="500" fill="#C9B5F7" text-anchor="middle" >app</text>
+<rect x="975.1" y="308" width="83.1" height="23" rx="11.5" fill="#C9B5F7" fill-opacity="0.08" stroke="#C9B5F7" stroke-opacity="0.35"/>
+<text x="1016.7" y="322" font-family="'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace" font-size="11" font-weight="500" fill="#C9B5F7" text-anchor="middle" >components</text>
+<rect x="1065.2" y="308" width="69.7" height="23" rx="11.5" fill="#C9B5F7" fill-opacity="0.08" stroke="#C9B5F7" stroke-opacity="0.35"/>
+<text x="1100.1" y="322" font-family="'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace" font-size="11" font-weight="500" fill="#C9B5F7" text-anchor="middle" >features</text>
+<rect x="1141.9" y="308" width="36.1" height="23" rx="11.5" fill="#C9B5F7" fill-opacity="0.08" stroke="#C9B5F7" stroke-opacity="0.35"/>
+<text x="1160.0" y="322" font-family="'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace" font-size="11" font-weight="500" fill="#C9B5F7" text-anchor="middle" >lib</text>
+<rect x="932.0" y="338" width="49.5" height="23" rx="11.5" fill="#C9B5F7" fill-opacity="0.08" stroke="#C9B5F7" stroke-opacity="0.35"/>
+<text x="956.8" y="352" font-family="'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace" font-size="11" font-weight="500" fill="#C9B5F7" text-anchor="middle" >state</text>
+<rect x="988.5" y="338" width="56.3" height="23" rx="11.5" fill="#C9B5F7" fill-opacity="0.08" stroke="#C9B5F7" stroke-opacity="0.35"/>
+<text x="1016.7" y="352" font-family="'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace" font-size="11" font-weight="500" fill="#C9B5F7" text-anchor="middle" >config</text>
+<path d="M890,501.0 Q890,513.0 902,513.0 L912,513.0" fill="none" stroke="#C9B5F7" stroke-opacity="0.45" stroke-width="1.5"/>
+<rect x="912" y="428" width="320" height="170" rx="16" fill="#0B1426" fill-opacity="0.55"/>
+<rect x="912" y="428" width="320" height="170" rx="16" fill="url(#glass)" stroke="url(#st-violet)" stroke-width="1.3"/>
+<line x1="928" y1="429" x2="1216" y2="429" stroke="#FFFFFF" stroke-opacity="0.18"/>
+<text x="932" y="460" font-family="'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace" font-size="17" font-weight="700" fill="#C9B5F7" text-anchor="start" >docs/</text>
+<text x="932" y="483" font-family="'Segoe UI', Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#8FA6BF" text-anchor="start" >Contracts, decisions, validation logs</text>
+<rect x="932.0" y="500" width="96.5" height="23" rx="11.5" fill="#C9B5F7" fill-opacity="0.08" stroke="#C9B5F7" stroke-opacity="0.35"/>
+<text x="980.3" y="514" font-family="'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace" font-size="11" font-weight="500" fill="#C9B5F7" text-anchor="middle" >api-contract</text>
+<rect x="1035.5" y="500" width="103.2" height="23" rx="11.5" fill="#C9B5F7" fill-opacity="0.08" stroke="#C9B5F7" stroke-opacity="0.35"/>
+<text x="1087.1" y="514" font-family="'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace" font-size="11" font-weight="500" fill="#C9B5F7" text-anchor="middle" >design-system</text>
+<rect x="932.0" y="530" width="136.8" height="23" rx="11.5" fill="#C9B5F7" fill-opacity="0.08" stroke="#C9B5F7" stroke-opacity="0.35"/>
+<text x="1000.4" y="544" font-family="'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace" font-size="11" font-weight="500" fill="#C9B5F7" text-anchor="middle" >research_decisions</text>
+<rect x="1075.8" y="530" width="96.5" height="23" rx="11.5" fill="#C9B5F7" fill-opacity="0.08" stroke="#C9B5F7" stroke-opacity="0.35"/>
+<text x="1124.0" y="544" font-family="'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace" font-size="11" font-weight="500" fill="#C9B5F7" text-anchor="middle" >validation_*</text>
+<path d="M890,693.0 Q890,705.0 902,705.0 L912,705.0" fill="none" stroke="#C9B5F7" stroke-opacity="0.45" stroke-width="1.5"/>
+<rect x="912" y="620" width="320" height="170" rx="16" fill="#0B1426" fill-opacity="0.55"/>
+<rect x="912" y="620" width="320" height="170" rx="16" fill="url(#glass)" stroke="url(#st-violet)" stroke-width="1.3"/>
+<line x1="928" y1="621" x2="1216" y2="621" stroke="#FFFFFF" stroke-opacity="0.18"/>
+<text x="932" y="652" font-family="'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace" font-size="17" font-weight="700" fill="#C9B5F7" text-anchor="start" >./</text>
+<text x="932" y="675" font-family="'Segoe UI', Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#8FA6BF" text-anchor="start" >Project rules and dependencies</text>
+<rect x="932.0" y="692" width="76.4" height="23" rx="11.5" fill="#C9B5F7" fill-opacity="0.08" stroke="#C9B5F7" stroke-opacity="0.35"/>
+<text x="970.2" y="706" font-family="'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace" font-size="11" font-weight="500" fill="#C9B5F7" text-anchor="middle" >AGENTS.md</text>
+<rect x="1015.4" y="692" width="76.4" height="23" rx="11.5" fill="#C9B5F7" fill-opacity="0.08" stroke="#C9B5F7" stroke-opacity="0.35"/>
+<text x="1053.6" y="706" font-family="'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace" font-size="11" font-weight="500" fill="#C9B5F7" text-anchor="middle" >CLAUDE.md</text>
+<rect x="932.0" y="722" width="130.1" height="23" rx="11.5" fill="#C9B5F7" fill-opacity="0.08" stroke="#C9B5F7" stroke-opacity="0.35"/>
+<text x="997.0" y="736" font-family="'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace" font-size="11" font-weight="500" fill="#C9B5F7" text-anchor="middle" >requirements*.txt</text>
+</g>
+<rect x="0.75" y="0.75" width="1278.5" height="818.5" rx="24" fill="none" stroke="#A8D9FA" stroke-opacity="0.16" stroke-width="1.5"/>
+</svg>
