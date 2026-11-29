@@ -33,7 +33,7 @@ interface Props {
  * HUD'daki her değer gerçek veriden gelir (medya boyutu, oynatma zamanı, sonuç sayıları, eşik).
  */
 export function MediaStage({ videoRef, prefs, onPrefsChange, items, frameTotal, selectedId, hoveredId, onSelect, onHover, timeMs }: Props) {
-  const { state, capabilities, selectFile, dismissSelectionError, start, cancel, threshold } = useAnalysis();
+  const { state, service, capabilities, selectFile, dismissSelectionError, start, cancel, threshold } = useAnalysis();
   const { phase, probe, mediaUrl, file, kind, result, job, error, selectionError } = state;
 
   if (phase === "empty" || !probe || !mediaUrl || !file) {
@@ -110,7 +110,7 @@ export function MediaStage({ videoRef, prefs, onPrefsChange, items, frameTotal, 
               <video ref={videoRef} src={mediaUrl} muted playsInline preload="auto" className="absolute inset-0 size-full" aria-label={`Yüklenen video: ${file.name}`} />
             ) : (
               // eslint-disable-next-line @next/next/no-img-element -- blob URL; next/image uygun değil
-              <img src={mediaUrl} alt={`Yüklenen termal görüntü: ${file.name}`} className="absolute inset-0 size-full" draggable={false} />
+              <img src={mediaUrl} alt={`Yüklenen termal görüntü: ${file.name}`} className="absolute inset-0 size-full" style={{ imageOrientation: "from-image" }} draggable={false} />
             )}
           </div>
 
@@ -143,7 +143,7 @@ export function MediaStage({ videoRef, prefs, onPrefsChange, items, frameTotal, 
               <div className="glass glass-edge w-80 max-w-[88%] rounded-2xl p-5">
                 <p className="flex items-center gap-2 text-[15px] font-semibold text-ink">
                   <LoaderCircle className="size-5 animate-spin text-cyan" aria-hidden />
-                  {phase === "submitting" ? "İş oluşturuluyor…" : job?.status === "queued" ? "Kuyrukta…" : "Analiz ediliyor…"}
+                  {phase === "submitting" ? (service.mode === "http" ? "Görüntü analiz ediliyor…" : "İş oluşturuluyor…") : job?.status === "queued" ? "Kuyrukta…" : "Analiz ediliyor…"}
                 </p>
                 <div className="mt-4">
                   <ProgressBar label="Analiz ilerlemesi" ratio={phase === "submitting" ? null : (job?.progress.ratio ?? null)} />

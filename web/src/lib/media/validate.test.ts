@@ -5,8 +5,8 @@ import { resolveMimeType, validateMediaFile } from "./validate";
 const L = DEFAULT_UPLOAD_LIMITS;
 
 describe("validateMediaFile", () => {
-  it("MP4 videoyu kabul eder", () => {
-    expect(validateMediaFile({ name: "a.mp4", type: "video/mp4", size: 1000 }, L)).toMatchObject({ ok: true, kind: "video" });
+  it("HTTP v1 MP4 videoyu reddeder", () => {
+    expect(validateMediaFile({ name: "a.mp4", type: "video/mp4", size: 1000 }, L)).toMatchObject({ ok: false, error: { code: "unsupported_media_type" } });
   });
   it("boş type için uzantıdan MIME çıkarır", () => {
     expect(resolveMimeType({ name: "x.MOV", type: "" })).toBe("video/quicktime");

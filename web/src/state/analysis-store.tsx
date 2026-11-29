@@ -13,6 +13,7 @@ import {
   type MediaKind,
   type ServiceHealth,
 } from "@/lib/api/contract";
+import { assertPreviewDimensions } from "@/lib/api/inference-wire";
 import { createAnalysisService } from "@/lib/api";
 import { probeMedia, type MediaProbe } from "@/lib/media/probe";
 import { validateMediaFile } from "@/lib/media/validate";
@@ -119,6 +120,7 @@ export function AnalysisProvider({ children, service: injected }: { children: Re
   const [threshold, setThreshold] = useState(DEFAULT_DISPLAY_THRESHOLD);
   const urlRef = useRef<string | null>(null);
   const abortRef = useRef<AbortController | null>(null);
+  const selectionRef = useRef(0);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -129,6 +131,8 @@ export function AnalysisProvider({ children, service: injected }: { children: Re
 
   useEffect(
     () => () => {
+      selectionRef.current += 1;
+      abortRef.current?.abort();
       if (urlRef.current) URL.revokeObjectURL(urlRef.current);
     },
     [],
@@ -141,6 +145,7 @@ export function AnalysisProvider({ children, service: injected }: { children: Re
 
   const selectFile = useCallback(
     async (file: File) => {
+      const selection = ++selectionRef.current;
       const limits = capabilities?.limits ?? DEFAULT_UPLOAD_LIMITS;
       const verdict = validateMediaFile(file, limits);
       if (!verdict.ok) {
@@ -150,11 +155,17 @@ export function AnalysisProvider({ children, service: injected }: { children: Re
       let probe: MediaProbe;
       try {
         probe = await probeMedia(file, verdict.kind);
+        if (selection !== selectionRef.current) return;
       } catch (e) {
+        if (selection !== selectionRef.current) return;
         dispatch({
           type: "selectionFailed",
           error: { code: "media_decode_failed", message: e instanceof Error ? e.message : "Medya çözülemedi.", retryable: false },
         });
+        return;
+      }
+      if (probe.width <= 0 || probe.height <= 0 || (probe.kind === "image" && probe.width * probe.height > (limits.maxImagePixels ?? 25_000_000))) {
+        dispatch({ type: "selectionFailed", error: { code: "pixel_limit_exceeded", message: "Görüntü 25 milyon piksel sınırını aşıyor.", retryable: false } });
         return;
       }
       if (probe.kind === "video" && probe.durationMs && probe.durationMs / 1000 > limits.maxVideoDurationSeconds) {
@@ -174,6 +185,7 @@ export function AnalysisProvider({ children, service: injected }: { children: Re
   );
 
   const clear = useCallback(() => {
+    selectionRef.current += 1;
     abortRef.current?.abort();
     revokeUrl();
     dispatch({ type: "cleared" });
@@ -190,6 +202,7 @@ export function AnalysisProvider({ children, service: injected }: { children: Re
 
     try {
       let job = await service.createAnalysis({ file }, { signal });
+      if (signal.aborted) return;
       dispatch({ type: "jobUpdated", job });
       let failures = 0;
       while (!TERMINAL_JOB_STATUSES.includes(job.status)) {
@@ -207,6 +220,9 @@ export function AnalysisProvider({ children, service: injected }: { children: Re
       }
       if (job.status === "succeeded") {
         const result = await service.getResult(job.id, { signal });
+        if (signal.aborted) return;
+        if (state.probe) assertPreviewDimensions(result, state.probe);
+        setThreshold(previous => Math.max(previous, result.minConfidenceApplied));
         dispatch({ type: "succeeded", result, job });
       } else if (job.status === "failed") {
         dispatch({
@@ -221,7 +237,7 @@ export function AnalysisProvider({ children, service: injected }: { children: Re
       if (signal.aborted) return;
       dispatch({ type: "failed", error: toApiError(e) });
     }
-  }, [service, state.file]);
+  }, [service, state.file, state.probe]);
 
   const cancel = useCallback(async () => {
     const job = state.job;

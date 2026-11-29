@@ -32,7 +32,7 @@ export function validateMediaFile(file: Pick<File, "name" | "type" | "size">, li
       ok: false,
       error: {
         code: "unsupported_media_type",
-        message: `Desteklenmeyen dosya türü${mimeType ? ` (${mimeType})` : ""}. Desteklenenler: JPEG, PNG, WebP, MP4, WebM, MOV.`,
+        message: `Desteklenmeyen dosya türü${mimeType ? ` (${mimeType})` : ""}. İzin verilen türler: ${[...limits.imageMimeTypes, ...limits.videoMimeTypes].join(", ")}.`,
         retryable: false,
       },
     };

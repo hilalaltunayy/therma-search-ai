@@ -19,7 +19,7 @@ Termal İHA görüntülerinde derin öğrenmeyle insan tespiti için bilgisayar 
 > [!NOTE]
 > **Faz 1 teslimi:** Modüler Python altyapısı ve HIT-UAV keşif araçları. Bu teslimde henüz eğitim, model ağırlığı, model metriği veya gerçek veri seti ölçümü yoktu. YOLO11s ile başlanması, ardından RF-DETR Small karşılaştırılması planlandı.
 >
-> **Güncel durum:** YOLO11s eğitimi (Notebook 04), WiSARD dış değerlendirmesi (Notebook 05) ve hata analizi (Notebook 06) eklendi; Faz 07 kontrollü eğitim hazırlığı aşamasında. RF-DETR Small karşılaştırması hâlâ planlı. Ayrıntılar aşağıdaki [notebook fazlarında](#-notebook-fazları).
+> **Güncel durum:** YOLO11s eğitimi (Notebook 04), WiSARD dış değerlendirmesi (Notebook 05) ve hata analizi (Notebook 06) eklendi; Faz 07 kontrollü eğitim hazırlığı aşamasında. RF-DETR Small karşılaştırması hâlâ planlı. Ayrıntılar aşağıdaki [notebook fazlarında](#-notebook-fazları). Tek görüntü için senkron FastAPI servisi ve frontend HTTP entegrasyonu da uygulanmıştır; gerçek `best.pt` ile uçtan uca test henüz yapılmamıştır.
 
 <img src="assets/readme/pipeline-tr.svg" width="100%" alt="İşleyiş: termal İHA görüntüsü → derin öğrenme tespiti → arama-kurtarma önceliklendirme">
 
@@ -29,7 +29,7 @@ Termal İHA görüntülerinde derin öğrenmeyle insan tespiti için bilgisayar 
 | :---: | :---: | :---: | :---: |
 | [Başlangıç](#-başlangıç) | [Arayüz](#-arayüz) | [Notebook fazları](#-notebook-fazları) | [Bağımlılıklar](#-bağımlılıklar) |
 | [Web uygulaması](#-web-uygulaması-faz-2-web) | [Gerçek ve mock](#gerçek-ve-mock) | [Yol haritası](#-yol-haritası) | [Doğrulama ve sınırlar](#-doğrulama-ve-sınırlar) |
-| [Dosya ağacı](#-dosya-ağacı) | | | [Codex ve Claude Code](#-codex-ve-claude-code) |
+| [Dosya ağacı](#-dosya-ağacı) | [Backend ve API](#-backend-ve-api) | | [Codex ve Claude Code](#-codex-ve-claude-code) |
 
 </div>
 
@@ -62,6 +62,9 @@ Termal İHA görüntülerinde derin öğrenmeyle insan tespiti için bilgisayar 
 
 <img src="assets/readme/roadmap-tr.svg" width="100%" alt="Yol haritası: Notebook 01–06 ve web arayüzü tamamlandı, Faz 07 devam ediyor; RF-DETR, FastAPI bağlantısı ve arama-kurtarma modülleri planlı">
 
+> [!NOTE]
+> Yol haritası görseli PR #14 aşamasını korur. FastAPI bağlantısının güncel uygulama ve doğrulama durumu [Backend ve API](#-backend-ve-api) bölümündedir.
+
 ## 🚀 Başlangıç
 
 Python **3.10+** ve CPU yeterlidir. Proje kökünde:
@@ -69,7 +72,7 @@ Python **3.10+** ve CPU yeterlidir. Proje kökünde:
 ```bash
 python -m venv .venv
 source .venv/bin/activate
-python -m pip install -r requirements.txt
+python -m pip install -r requirements-test.txt
 python -m unittest discover -s tests -v
 python tests/validate_notebook.py
 ```
@@ -97,9 +100,11 @@ npm test                         # vitest birim testleri
 ```
 
 > [!WARNING]
-> **Önemli:** YOLO11s modeli ve FastAPI backend'i henüz bağlı değildir. Varsayılan `mock` modunda tarayıcı içi **DEMO / MOCK DATA** servisi çalışır: yüklediğiniz dosya gerçekten önizlenir/oynatılır, ancak kutular ve skorlar **yapay, tohumlu rastgele** değerlerdir ve görüntü içeriğiyle ilgisi yoktur; süreler simülasyondur. Dosyalar hiçbir yere gönderilmez. Gerçek istemci `NEXT_PUBLIC_THERMA_API_MODE=http` ile açılır (`web/.env.example`), ancak sözleşmeyi uygulayan bir backend olmadığı için gerçek sunucuya karşı denenmemiştir.
+> **Mod ayrımı:** Varsayılan `mock` modunda tarayıcı içi **DEMO / MOCK DATA** servisi çalışır: yüklediğiniz dosya gerçekten önizlenir/oynatılır, ancak kutular ve skorlar **yapay, tohumlu rastgele** değerlerdir ve görüntü içeriğiyle ilgisi yoktur; süreler simülasyondur. Mock modunda dosyalar hiçbir yere gönderilmez. `NEXT_PUBLIC_THERMA_API_MODE=http` (`web/.env.example`) tek JPEG/PNG için uygulanan senkron FastAPI servisini kullanır; güvenilen yerel Person YOLO11s checkpoint'i gerekir. Fake modelle HTTP entegrasyon testleri geçti; **gerçek `best.pt` ile uçtan uca test henüz yapılmadı**. HTTP hatasında mock'a geçilmez; video/job simülasyonu yalnız DEMO modundadır.
 
 ### Gerçek ve mock
+
+Aşağıdaki tablo PR #14 görsellerindeki varsayılan DEMO kapsamını korur. HTTP modunda model çıkarımı, kutular, skorlar, ölçülmüş süre ve health/capabilities artık servis tarafından sağlanır; kalıcı geçmiş/GPS/rota hâlâ planlıdır. Gerçek checkpoint ile uçtan uca doğrulama beklenmektedir.
 
 | ✅ Gerçek (çalışır) | 🧪 Mock / henüz yok |
 | --- | --- |
@@ -108,7 +113,49 @@ npm test                         # vitest birim testleri
 | İş durumu akışı: hazır, işleniyor, başarılı, hata, iptal (hata mock'ta simüle edilir) | GPS, risk puanı, harita, rota, ekipler ve Model & Dataset Lab (yalnızca "Planlı" kartları) |
 | İstatistik/histogram/zaman çizelgesi hesapları (verilen sonuç üzerinden) | Kalıcı analiz geçmişi, backend sağlık/yetenek bilgisi |
 
-MP4 oynatma tarayıcının H.264 desteğine bağlıdır; çözülemeyen dosya açık hata mesajıyla reddedilir. API taslağı: [docs/api-contract.md](docs/api-contract.md). Tasarım sistemi: [docs/frontend-design-system.md](docs/frontend-design-system.md).
+DEMO modundaki MP4 oynatma tarayıcının H.264 desteğine bağlıdır; çözülemeyen dosya açık hata mesajıyla reddedilir. Eski taslak bağlantısı: [docs/api-contract.md](docs/api-contract.md) artık [tek kanonik sözleşmeye](docs/inference_api_contract.md) yönlendirir. Tasarım sistemi: [docs/frontend-design-system.md](docs/frontend-design-system.md).
+
+## 🔌 Backend ve API
+
+| Özellik | İlk gerçek sürüm |
+| --- | --- |
+| Tek görüntü | Senkron `POST /api/v1/detections`; multipart `image`, isteğe bağlı `confidence=0.25` |
+| Sağlık / yetenekler | `GET /api/v1/health`, `GET /api/v1/capabilities` |
+| Doğrulama | JPEG/PNG, en fazla **10 MiB / 25 milyon piksel**; EXIF yönü uygulanır |
+| Çıktı | Person=0, yönlendirilmiş orijinal piksel `bbox_xyxy`; gerçek checkpoint SHA256/sürüm ve ölçülmüş işlem süresi |
+| Sınırlar | Video/asenkron job endpoint'i yok; model/veri indirme veya eğitim başlatılmaz |
+
+> [!IMPORTANT]
+> Otomatik doğrulamalar **fake model** kullanır. Gerçek `best.pt` checkpoint'i ile uçtan uca test henüz yapılmadı; model accuracy/latency başarısı iddia edilmez. Mevcut araştırma metrikleri ayrı deneylerin sonuçlarıdır.
+
+Güvenilen yerel `best.pt` dosyasını Git dışındaki `weights/best.pt` konumuna önceden kopyalayın. Etkin Python ortamında, proje kökünden:
+
+```bash
+python -m pip install -r requirements-inference.txt
+export THERMA_CHECKPOINT="$PWD/weights/best.pt"
+export THERMA_DEVICE=cpu
+export THERMA_CORS_ORIGINS=http://localhost:3000
+uvicorn src.api.app:create_app --factory --host 127.0.0.1 --port 8000 --workers 1
+```
+
+Swagger: **http://localhost:8000/docs**. Örnek istek:
+
+```bash
+curl --fail-with-body http://localhost:8000/api/v1/detections \
+  -F 'image=@/absolute/path/thermal.png;type=image/png' \
+  -F 'confidence=0.25'
+```
+
+`web/.env.local` içine aşağıdakileri yazıp Next.js'i yeniden başlatın (`cd web && npm ci && npm run dev`):
+
+```dotenv
+NEXT_PUBLIC_THERMA_API_MODE=http
+NEXT_PUBLIC_THERMA_API_URL=http://localhost:8000
+```
+
+[📘 Kurulum · Windows/CUDA · gerçek checkpoint ile kontrol](docs/inference_service.md) · [🔗 Kanonik sözleşme](docs/inference_api_contract.md) · [✅ Çalıştırılmış doğrulamalar](docs/validation_inference_service.md)
+
+Python/web kontrolleri ve `python tests/run_api_web_integration.py` fake-model canlı HTTP testleri için çalıştırılır. Model ağırlıkları kullanıcıdan HTTP üzerinden alınmaz, Git'e eklenmez; eski checkpoint/veri/raporlar korunur. Docker ve ONNX ayrı sonraki aşamalardır.
 
 ## 🌳 Dosya ağacı
 
@@ -124,8 +171,10 @@ therma-search-ai/
 ├── requirements.txt
 ├── requirements-colab.txt
 ├── requirements-training-colab.txt
+├── requirements-api.txt · requirements-inference.txt · requirements-test.txt
 ├── .gitignore
 ├── .github/workflows/readme-change-audit.yml
+├── .github/workflows/inference-tests.yml
 ├── assets/readme/                 # README görselleri
 ├── web/                           # Faz 2 web uygulaması (Next.js)
 │   └── src/ app · components · features · lib · state · config
@@ -134,6 +183,7 @@ therma-search-ai/
 │   └── phase07_experiment_matrix.json
 ├── docs/
 │   ├── api-contract.md · inference_api_contract.md
+│   ├── inference_service.md · validation_inference_service.md
 │   ├── frontend-design-system.md
 │   ├── dataset_sources.md · research_decisions.md
 │   ├── leakage_review.md · wisard_exploration.md
@@ -151,6 +201,7 @@ therma-search-ai/
 │   └── 07_hit_uav_controlled_training.ipynb
 ├── src/
 │   ├── __init__.py
+│   ├── api/                       # FastAPI: app.py · images.py · schemas.py
 │   ├── data/
 │   │   ├── inventory.py · annotations.py · audit.py
 │   │   ├── download.py · exploration.py
@@ -320,7 +371,7 @@ Faz 07 kontrollü eğitim hazırlığı: [Notebook 07](notebooks/07_hit_uav_cont
 | nbclient | Hücreleri baştan sona çalıştırma |
 | ipykernel | Python notebook çekirdeği |
 
-Testler standart `unittest` kullanır; pytest gerekmez. Aralıklar requirements.txt içindedir; tam ortam kilidi değildir. Her keşif raporu kullanılan sürümleri kaydeder. Eğitim bağımlılıkları sonraki aşamada, kullanıcı onaylı plana göre eklenecektir.
+Testler standart `unittest` kullanır; pytest gerekmez. Aralıklar requirements.txt içindedir; tam ortam kilidi değildir. Her keşif raporu kullanılan sürümleri kaydeder. Eğitim bağımlılıkları `requirements-training-colab.txt`, servis `requirements-inference.txt`, fake-model dahil bütün Python testleri `requirements-test.txt` içindedir; API bağımlılıkları ayrı `requirements-api.txt` dosyasındadır.
 
 ## ✅ Doğrulama ve sınırlar
 

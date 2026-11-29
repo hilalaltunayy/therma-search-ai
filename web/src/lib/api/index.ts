@@ -9,7 +9,7 @@ export function resolveApiMode(raw: string | undefined): ApiMode {
 }
 
 /**
- * Servis seçimi tek yerde yapılır. Varsayılan `mock`: backend olmadığı için gerçek istemci
+ * Servis seçimi tek yerde yapılır. Varsayılan `mock`: gerçek dosya yüklemesi açık tercih gerektirir; HTTP istemcisi
  * yalnızca NEXT_PUBLIC_THERMA_API_MODE=http ile açıkça etkinleştirilir.
  */
 export function createAnalysisService(): AnalysisService {

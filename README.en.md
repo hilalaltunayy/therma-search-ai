@@ -19,7 +19,7 @@ A computer engineering capstone project for deep learning based person detection
 > [!NOTE]
 > **Phase 1 delivery:** A modular Python foundation and HIT-UAV exploration tools. At that point there was no training, model weight, model metric or real dataset measurement yet. The plan was to start with YOLO11s and then compare RF-DETR Small.
 >
-> **Current status:** YOLO11s training (Notebook 04), WiSARD external evaluation (Notebook 05) and error analysis (Notebook 06) have been added; Phase 07 is at the controlled-training preparation stage. The RF-DETR Small comparison is still planned. Details in the [notebook phases](#-notebook-phases) below.
+> **Current status:** YOLO11s training (Notebook 04), WiSARD external evaluation (Notebook 05) and error analysis (Notebook 06) have been added; Phase 07 is at the controlled-training preparation stage. The RF-DETR Small comparison is still planned. Details in the [notebook phases](#-notebook-phases) below. A synchronous single-image FastAPI service and frontend HTTP integration are also implemented; end-to-end testing with the real `best.pt` checkpoint has not been performed yet.
 
 <img src="assets/readme/pipeline-en.svg" width="100%" alt="How it works: thermal UAV imagery → deep learning detection → search and rescue prioritization">
 
@@ -29,7 +29,7 @@ A computer engineering capstone project for deep learning based person detection
 | :---: | :---: | :---: | :---: |
 | [Getting started](#-getting-started) | [Interface](#-interface) | [Notebook phases](#-notebook-phases) | [Dependencies](#-dependencies) |
 | [Web application](#-web-application-phase-2-web) | [Real vs. mock](#real-vs-mock) | [Roadmap](#-roadmap) | [Validation and limits](#-validation-and-limits) |
-| [File tree](#-file-tree) | | | [Codex and Claude Code](#-codex-and-claude-code) |
+| [File tree](#-file-tree) | [Backend and API](#-backend-and-api) | | [Codex and Claude Code](#-codex-and-claude-code) |
 
 </div>
 
@@ -64,6 +64,9 @@ A computer engineering capstone project for deep learning based person detection
 
 <img src="assets/readme/roadmap-en.svg" width="100%" alt="Roadmap: Notebooks 01–06 and the web UI are complete, Phase 07 is in progress; RF-DETR, FastAPI wiring and search-and-rescue modules are planned">
 
+> [!NOTE]
+> The roadmap visual preserves the PR #14 stage. See [Backend and API](#-backend-and-api) for the current FastAPI implementation and validation status.
+
 ## 🚀 Getting started
 
 Python **3.10+** and a CPU are enough. From the project root:
@@ -71,7 +74,7 @@ Python **3.10+** and a CPU are enough. From the project root:
 ```bash
 python -m venv .venv
 source .venv/bin/activate
-python -m pip install -r requirements.txt
+python -m pip install -r requirements-test.txt
 python -m unittest discover -s tests -v
 python tests/validate_notebook.py
 ```
@@ -99,9 +102,11 @@ npm test                         # vitest unit tests
 ```
 
 > [!WARNING]
-> **Important:** The YOLO11s model and the FastAPI backend are not connected yet. In the default `mock` mode an in-browser **DEMO / MOCK DATA** service runs: the file you upload is really previewed/played, but the boxes and scores are **synthetic, seeded random** values unrelated to the image content, and durations are simulated. Files are not sent anywhere. The real client is enabled with `NEXT_PUBLIC_THERMA_API_MODE=http` (`web/.env.example`), but since no backend implements the contract it has not been tested against a real server.
+> **Mode separation:** The default `mock` mode runs an in-browser **DEMO / MOCK DATA** service: the file you upload is really previewed/played, but the boxes and scores are **synthetic, seeded random** values unrelated to the image content, and durations are simulated. Mock mode sends no files anywhere. `NEXT_PUBLIC_THERMA_API_MODE=http` (`web/.env.example`) uses the implemented synchronous FastAPI service for one JPEG/PNG and requires a trusted local Person YOLO11s checkpoint. Fake-model HTTP integration tests passed; **end-to-end testing with the real `best.pt` has not been performed yet**. HTTP errors never fall back to mock; video/job simulation remains DEMO-only.
 
 ### Real vs. mock
+
+The table below preserves the default DEMO scope shown by PR #14. In HTTP mode, inference, boxes, scores, measured time and health/capabilities are now provided by the service; persistent history/GPS/routes remain planned. End-to-end validation with a real checkpoint is pending.
 
 | ✅ Real (works) | 🧪 Mock / not yet available |
 | --- | --- |
@@ -110,7 +115,49 @@ npm test                         # vitest unit tests
 | Job status flow: ready, processing, succeeded, error, cancelled (errors are simulated in mock) | GPS, risk score, map, route, teams and Model & Dataset Lab ("Planned" cards only) |
 | Statistics/histogram/timeline calculations (over the given result) | Persistent analysis history, backend health/capability info |
 
-MP4 playback depends on the browser's H.264 support; a file that cannot be decoded is rejected with a clear error message. API draft: [docs/api-contract.md](docs/api-contract.md). Design system: [docs/frontend-design-system.md](docs/frontend-design-system.md).
+DEMO-mode MP4 playback depends on the browser's H.264 support; a file that cannot be decoded is rejected with a clear error message. The legacy draft link [docs/api-contract.md](docs/api-contract.md) now points to the [single canonical contract](docs/inference_api_contract.md). Design system: [docs/frontend-design-system.md](docs/frontend-design-system.md).
+
+## 🔌 Backend and API
+
+| Feature | First real release |
+| --- | --- |
+| One image | Synchronous `POST /api/v1/detections`; multipart `image`, optional `confidence=0.25` |
+| Health / capabilities | `GET /api/v1/health`, `GET /api/v1/capabilities` |
+| Validation | JPEG/PNG, up to **10 MiB / 25 million pixels**; EXIF orientation is applied |
+| Output | Person=0, oriented original-pixel `bbox_xyxy`; actual checkpoint SHA256/version and measured processing time |
+| Scope | No video/asynchronous job endpoints; no model/data downloads or training |
+
+> [!IMPORTANT]
+> Automated validation uses a **fake model**. End-to-end testing with the real `best.pt` checkpoint has not been performed yet; no real model accuracy/latency result is claimed. Existing research metrics belong to separate experiments.
+
+Copy a trusted local `best.pt` to the Git-ignored `weights/best.pt` beforehand. In your active Python environment, from the project root:
+
+```bash
+python -m pip install -r requirements-inference.txt
+export THERMA_CHECKPOINT="$PWD/weights/best.pt"
+export THERMA_DEVICE=cpu
+export THERMA_CORS_ORIGINS=http://localhost:3000
+uvicorn src.api.app:create_app --factory --host 127.0.0.1 --port 8000 --workers 1
+```
+
+Swagger: **http://localhost:8000/docs**. Example request:
+
+```bash
+curl --fail-with-body http://localhost:8000/api/v1/detections \
+  -F 'image=@/absolute/path/thermal.png;type=image/png' \
+  -F 'confidence=0.25'
+```
+
+Put the following in `web/.env.local` and restart Next.js (`cd web && npm ci && npm run dev`):
+
+```dotenv
+NEXT_PUBLIC_THERMA_API_MODE=http
+NEXT_PUBLIC_THERMA_API_URL=http://localhost:8000
+```
+
+[📘 Setup · Windows/CUDA · real-checkpoint verification](docs/inference_service.md) · [🔗 Canonical contract](docs/inference_api_contract.md) · [✅ Executed validations](docs/validation_inference_service.md)
+
+Use the Python/web checks and `python tests/run_api_web_integration.py` for fake-model live HTTP tests. Weights cannot be supplied through HTTP and are not committed; previous checkpoints/data/reports are preserved. Docker and ONNX remain separate future work. Linked implementation documents are in Turkish.
 
 ## 🌳 File tree
 
@@ -126,8 +173,10 @@ therma-search-ai/
 ├── requirements.txt
 ├── requirements-colab.txt
 ├── requirements-training-colab.txt
+├── requirements-api.txt · requirements-inference.txt · requirements-test.txt
 ├── .gitignore
 ├── .github/workflows/readme-change-audit.yml
+├── .github/workflows/inference-tests.yml
 ├── assets/readme/                 # README visuals
 ├── web/                           # Phase 2 web application (Next.js)
 │   └── src/ app · components · features · lib · state · config
@@ -136,6 +185,7 @@ therma-search-ai/
 │   └── phase07_experiment_matrix.json
 ├── docs/
 │   ├── api-contract.md · inference_api_contract.md
+│   ├── inference_service.md · validation_inference_service.md
 │   ├── frontend-design-system.md
 │   ├── dataset_sources.md · research_decisions.md
 │   ├── leakage_review.md · wisard_exploration.md
@@ -153,6 +203,7 @@ therma-search-ai/
 │   └── 07_hit_uav_controlled_training.ipynb
 ├── src/
 │   ├── __init__.py
+│   ├── api/                       # FastAPI: app.py · images.py · schemas.py
 │   ├── data/
 │   │   ├── inventory.py · annotations.py · audit.py
 │   │   ├── download.py · exploration.py
@@ -322,7 +373,7 @@ Phase 07 controlled training preparation: [Notebook 07](notebooks/07_hit_uav_con
 | nbclient | Running cells from start to finish |
 | ipykernel | Python notebook kernel |
 
-Tests use the standard `unittest`; pytest is not required. Ranges are in requirements.txt; it is not a full environment lock. Each exploration report records the versions used. Training dependencies will be added in a later stage, following the user-approved plan.
+Tests use the standard `unittest`; pytest is not required. Ranges are in requirements.txt; it is not a full environment lock. Each exploration report records the versions used. Training dependencies are in `requirements-training-colab.txt`, serving in `requirements-inference.txt`, and all Python tests including the fake model in `requirements-test.txt`; API dependencies are separate in `requirements-api.txt`.
 
 ## ✅ Validation and limits
 

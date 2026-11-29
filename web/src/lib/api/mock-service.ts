@@ -1,6 +1,7 @@
 import {
   ApiRequestError,
   DEFAULT_UPLOAD_LIMITS,
+  type UploadLimits,
   type AnalysisResult,
   type AnalysisService,
   type ApiError,
@@ -24,6 +25,16 @@ import { resolveMimeType } from "@/lib/media/validate";
  * içeriğiyle ilgisi yoktur. Sonuçlar `provenance: "mock"` taşır ve arayüz bunu her zaman belirtir.
  * Süreler simülasyondur (`timing.measured = false`).
  */
+
+/** Demo-only video/WebP simulation. Never sent to the real single-image API. */
+export const MOCK_UPLOAD_LIMITS: UploadLimits = {
+  ...DEFAULT_UPLOAD_LIMITS,
+  maxImageBytes: 20 * 1024 * 1024,
+  maxVideoBytes: 500 * 1024 * 1024,
+  maxVideoDurationSeconds: 600,
+  imageMimeTypes: ["image/jpeg", "image/png", "image/webp"],
+  videoMimeTypes: ["video/mp4", "video/webm", "video/quicktime"],
+};
 
 export const MOCK_MODEL: ModelInfo = {
   name: "mock-generator",
@@ -189,7 +200,7 @@ export function createMockAnalysisService(options: MockServiceOptions = {}): Ana
     mode: "mock",
 
     async getCapabilities(): Promise<Capabilities> {
-      return { apiVersion: "v1", provenance: "mock", model: MOCK_MODEL, limits: DEFAULT_UPLOAD_LIMITS };
+      return { apiVersion: "v1", provenance: "mock", model: MOCK_MODEL, limits: MOCK_UPLOAD_LIMITS };
     },
 
     async getHealth(): Promise<ServiceHealth> {

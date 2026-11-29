@@ -188,7 +188,7 @@ function JobSection({ collapseButton }: { collapseButton: ReactNode }) {
 
           {(job || result) && (
             <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-1.5 text-[13.5px]">
-              <dt className="text-subtle">İş kimliği</dt>
+              <dt className="text-subtle">{result?.provenance === "model" ? "İstek kimliği" : "İş kimliği"}</dt>
               <dd className="truncate text-right font-mono text-[13px] text-ink">{job?.id ?? "—"}</dd>
               <dt className="text-subtle">İşlem süresi</dt>
               <dd className="tnum text-right font-mono text-[13px] text-ink">
@@ -507,6 +507,7 @@ function JobDetails({ result }: { result: AnalysisResult | null }) {
         <DetailRow k="Kaynak" v={mock ? "Mock üretici (model yok)" : "Model çıktısı"} />
         <DetailRow k="Medya" v={`${result.media.width}×${result.media.height} px${result.media.durationMs ? ` · ${formatTimestamp(result.media.durationMs)}` : ""}`} />
         <DetailRow k="Sınıflar" v={result.model.classes.map((c) => c.name).join(", ") || "—"} />
+        {result.model.sha256 && <DetailRow k="Model SHA256" v={<span title={result.model.sha256}>{result.model.sha256.slice(0, 12)}…</span>} />}
         <DetailRow k="Sunucu skor tabanı" v={result.minConfidenceApplied.toFixed(2)} />
         {isVideo && <DetailRow k="Kare adımı" v={`her ${result.frameStride}. kare`} />}
         <DetailRow k="Analiz edilen kare" v={s.framesAnalyzed} />
@@ -517,8 +518,8 @@ function JobDetails({ result }: { result: AnalysisResult | null }) {
         <DetailRow k="İşlem süresi" v={`${formatDurationMs(result.timing.processingMs)}${result.timing.measured ? "" : " · simülasyon"}`} />
       </dl>
       <div className="rounded-xl border border-dashed border-line-strong p-4 text-[13.5px] leading-relaxed text-muted">
-        <p className="mb-1 font-semibold text-ink">Model ayrıntıları · planlı</p>
-        Backend model kaydını (çalıştırma kimliği, ağırlık özeti, değerlendirme kapsamı) bildirdiğinde burada gösterilecek. Eğitim ve değerlendirme metrikleri{" "}
+        <p className="mb-1 font-semibold text-ink">Model kimliği</p>
+        Gerçek HTTP sonuçlarında model sürümü ve SHA256 ağırlık kimliği kaydedilir; mock sonuçlarında model yoktur. Eğitim ve değerlendirme metrikleri{" "}
         <Link href="/lab" className="font-medium text-cyan underline-offset-4 hover:underline">
           Model &amp; Dataset Lab
         </Link>{" "}

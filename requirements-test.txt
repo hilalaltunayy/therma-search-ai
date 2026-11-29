@@ -1,0 +1,4 @@
+# All Python unit/integration tests, no torch or model download.
+-r requirements.txt
+-r requirements-api.txt
+httpx>=0.27,<1
